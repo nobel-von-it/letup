@@ -33,6 +33,11 @@ else
     echo "  [!] Предупреждение: $GREETD_SRC/config.toml не найден"
 fi
 
+if [ -f "$GREETD_SRC/niri.kdl" ]; then
+    sudo ln -sf "$GREETD_SRC/niri.kdl" "$GREETD_DEST/niri.kdl"
+    echo "  [+] niri.kdl linked"
+fi
+
 if [ -f "$GREETD_SRC/regreet.toml" ]; then
     sudo ln -sf "$GREETD_SRC/regreet.toml" "$GREETD_DEST/regreet.toml"
     echo "  [+] regreet.toml linked"
