@@ -1,16 +1,24 @@
 use std::{
     collections::HashMap,
-    fs::read_to_string,
+    fs::{self, read_to_string},
     path::{Path, PathBuf},
 };
 
 use anyhow::Result;
 use serde::Deserialize;
 
+#[derive(Deserialize, Debug, Copy, Clone, Default)]
+pub enum LinkingType {
+    #[default]
+    Symlink,
+    Hardlink,
+}
+
 #[derive(Deserialize, Debug, Clone)]
 pub struct PackageMeta {
     target: String,
     variant: Option<String>,
+    linking_type: Option<LinkingType>,
 }
 
 #[derive(Deserialize, Debug, Clone)]
@@ -32,69 +40,100 @@ impl Recipe {
         Ok(toml::from_str::<Recipe>(&content)?)
     }
 
-    fn pre_link_hooks(&self) -> Result<()> {
-        if let Some(hooks) = &self.hooks
-            && let Some(pre_link) = &hooks.pre_link
-        {
-            let sh = xshell::Shell::new()?;
-            for cmd in pre_link {
-                let mut parts = cmd.split_whitespace();
-                if let Some(name) = parts.next() {
-                    sh.cmd(name).args(parts).run()?;
-                }
-            }
-        }
-        Ok(())
-    }
-    fn post_link_hooks(&self) -> Result<()> {
-        if let Some(hooks) = &self.hooks
-            && let Some(post_link) = &hooks.post_link
-        {
-            let sh = xshell::Shell::new()?;
-            for cmd in post_link {
-                let mut parts = cmd.split_whitespace();
-                if let Some(name) = parts.next() {
-                    sh.cmd(name).args(parts).run()?;
-                }
-            }
-        }
-        Ok(())
-    }
-    fn target_variant(&self) -> (String, String) {
-        let mut target = String::new();
-        let mut variant = String::new();
-
-        if let Some(package) = &self.package {
-            target = package.target.clone();
-            if let Some(pvariant) = &package.variant {
-                variant = pvariant.clone();
-            }
-        }
-
-        (target, variant)
-    }
     fn get_paths(
         &self,
+        name: impl AsRef<str>,
         src_path: impl AsRef<Path>,
         dest_path: impl AsRef<Path>,
     ) -> (PathBuf, PathBuf) {
         (
-            src_path.as_ref().to_path_buf(),
+            src_path.as_ref().join(name.as_ref()),
             if let Some(package) = &self.package {
-                dest_path.as_ref().parent().unwrap().join(&package.target)
+                dest_path.as_ref().join(&package.target)
             } else {
-                dest_path.as_ref().to_path_buf()
+                dest_path.as_ref().join(name.as_ref())
             },
         )
     }
+    fn symlink(&self, from: PathBuf, to: PathBuf) -> Result<()> {
+        create_unix_symlink(from, to, true)
+    }
+    fn hardlink(&self, from: PathBuf, to: PathBuf) -> Result<()> {
+        unimplemented!("HARDLINK")
+    }
+    fn link(&self, from: PathBuf, to: PathBuf) -> Result<()> {
+        match self
+            .package
+            .as_ref()
+            .and_then(|p| p.linking_type)
+            .unwrap_or_default()
+        {
+            LinkingType::Symlink => self.symlink(from, to)?,
+            LinkingType::Hardlink => self.hardlink(from, to)?,
+        }
 
-    pub fn resolve(&self, src_path: impl AsRef<Path>, dest_path: impl AsRef<Path>) -> Result<()> {
-        // self.pre_link_hooks()?;
-
-        let (from, to) = self.get_paths(src_path, dest_path);
-        println!("from {:?} -> to {:?}", from, to);
-
-        // self.post_link_hooks()?;
         Ok(())
     }
+}
+
+pub fn run_hooks(hooks: &Option<Vec<String>>) -> Result<()> {
+    if let Some(hooks) = hooks {
+        let sh = xshell::Shell::new()?;
+        for cmd in hooks {
+            sh.cmd("bash").arg("-c").arg(cmd).run()?;
+        }
+    }
+    Ok(())
+}
+
+pub fn resolve_recipe(
+    recipe: &Recipe,
+    name: impl AsRef<str>,
+    src_path: impl AsRef<Path>,
+    dest_path: impl AsRef<Path>,
+) -> Result<()> {
+    if let Some(hooks) = &recipe.hooks {
+        run_hooks(&hooks.pre_link)?;
+    }
+
+    let (from, to) = recipe.get_paths(name, src_path, dest_path);
+    // TODO: log
+    println!("from {:?} -> to {:?}", from, to);
+
+    recipe.link(from, to)?;
+
+    if let Some(hooks) = &recipe.hooks {
+        run_hooks(&hooks.post_link)?;
+    }
+    Ok(())
+}
+
+fn create_unix_symlink(from: PathBuf, to: PathBuf, overwrite_link: bool) -> Result<()> {
+    if !from.exists() {
+        return Err(anyhow::anyhow!(
+            "Source path doesn't exist. Path {}",
+            from.display()
+        ));
+    }
+
+    if let Some(parent) = to.parent()
+        && !parent.exists()
+    {
+        fs::create_dir_all(parent)?;
+    }
+
+    if to.exists() || to.is_symlink() {
+        if overwrite_link {
+            fs::remove_file(&to)?;
+        } else {
+            return Err(anyhow::anyhow!(
+                "Dest path already exists. Path {}",
+                to.display()
+            ));
+        }
+    }
+
+    std::os::unix::fs::symlink(from, to)?;
+
+    Ok(())
 }
