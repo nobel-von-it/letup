@@ -119,18 +119,9 @@ class Installer:
     def task_obsidian(self):
         print("  -> Setting up Obsidian snippets & scripts...")
         if self.dry_run: return
-        mo_path = os.getenv("MO_BASE_PATH")
-        if not mo_path: return
-        
-        snippets_path = Path(mo_path) / ".obsidian/snippets"
-        if snippets_path.exists():
-            if snippets_path.is_symlink(): snippets_path.unlink()
-            elif snippets_path.is_dir(): shutil.rmtree(snippets_path)
-        
-        self.link_config(f"obsidian/snippets:{Path(mo_path)}/.obsidian/snippets")
-        # Hardlinks for scripts
-        self.link_config(f"../mo-scripts/create-game-project.js:{Path(mo_path)}/Resources/Scripts/create-game-project.js", hardlink=True)
-        self.link_config(f"../mo-scripts/create-project.js:{Path(mo_path)}/Resources/Scripts/create-project.js", hardlink=True)
+        obsidian_script = BASE_DIR / "setup-obsidian.py"
+        if obsidian_script.exists():
+            subprocess.run([sys.executable, str(obsidian_script)], check=False)
 
     def task_zapret(self):
         print("  -> Setting up Zapret...")

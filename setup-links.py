@@ -135,18 +135,9 @@ def zsh_config(src_path: Path) -> None:
 def obsidian_config(src_path: Path, dest_path: Path) -> None:
     link_config(src_path, dest_path, "obsidian/obsidian.conf:obsidian.conf")
 
-    mo_path = os.getenv("MO_BASE_PATH")
-    if not mo_path or mo_path == "":
-        return
-    snippets_path = Path(mo_path) / ".obsidian/snippets"
-    if snippets_path.exists() and snippets_path.is_dir():
-        if snippets_path.is_symlink():
-            os.unlink(snippets_path)
-        elif snippets_path.is_dir():
-            shutil.rmtree(snippets_path)
-    link_config(src_path, Path(mo_path), "obsidian/snippets:.obsidian/snippets")
-    link_config(src_path, Path(mo_path), "../mo-scripts/create-game-project.js:Resources/Scripts/create-game-project.js", hardlink=True)
-    link_config(src_path, Path(mo_path), "../mo-scripts/create-project.js:Resources/Scripts/create-project.js", hardlink=True)
+    obsidian_setup_script = src_path.parent / "setup-obsidian.py"
+    if obsidian_setup_script.exists():
+        subprocess.run([sys.executable, str(obsidian_setup_script)], check=False)
 
 
 def ohmyzsh_config() -> None:
