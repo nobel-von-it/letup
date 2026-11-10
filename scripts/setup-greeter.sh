@@ -6,8 +6,6 @@ LETUP_DIR="$(dirname "$SCRIPT_DIR")"
 GREETD_SRC="$LETUP_DIR/configs/greetd"
 GREETD_DEST="/etc/greetd"
 
-echo "==> Настройка greetd + ReGreet из letup..."
-
 if command -v pacman &>/dev/null; then
     MISSING_PKGS=()
     for pkg in greetd greetd-regreet; do
@@ -17,43 +15,33 @@ if command -v pacman &>/dev/null; then
     done
 
     if [ ${#MISSING_PKGS[@]} -gt 0 ]; then
-        echo "Устанавливаем недостающие пакеты: ${MISSING_PKGS[*]}..."
         sudo pacman -S --needed "${MISSING_PKGS[@]}"
     fi
 fi
 
-sudo mkdir -p "$GREETD_DEST"
+sudo mkdir -p "$GREETD_DEST" /var/log/regreet /var/lib/regreet
 
-echo "==> Создаем символические ссылки из $GREETD_SRC в $GREETD_DEST..."
+FILES=(
+    "$GREETD_SRC/config.toml:$GREETD_DEST/config.toml"
+    "$GREETD_SRC/niri.kdl:$GREETD_DEST/niri.kdl"
+    "$GREETD_SRC/regreet.toml:$GREETD_DEST/regreet.toml"
+    "$GREETD_SRC/regreet.css:$GREETD_DEST/regreet.css"
+    "$LETUP_DIR/wallpaper.jpg:$GREETD_DEST/wallpaper.jpg"
+)
 
-if [ -f "$GREETD_SRC/config.toml" ]; then
-    sudo ln -sf "$GREETD_SRC/config.toml" "$GREETD_DEST/config.toml"
-    echo "  [+] config.toml linked"
-else
-    echo "  [!] Предупреждение: $GREETD_SRC/config.toml не найден"
-fi
-
-if [ -f "$GREETD_SRC/niri.kdl" ]; then
-    sudo ln -sf "$GREETD_SRC/niri.kdl" "$GREETD_DEST/niri.kdl"
-    echo "  [+] niri.kdl linked"
-fi
-
-if [ -f "$GREETD_SRC/regreet.toml" ]; then
-    sudo ln -sf "$GREETD_SRC/regreet.toml" "$GREETD_DEST/regreet.toml"
-    echo "  [+] regreet.toml linked"
-fi
-
-if [ -f "$GREETD_SRC/regreet.css" ]; then
-    sudo ln -sf "$GREETD_SRC/regreet.css" "$GREETD_DEST/regreet.css"
-    echo "  [+] regreet.css linked"
-fi
+for item in "${FILES[@]}"; do
+    src="${item%%:*}"
+    dst="${item##*:}"
+    if [ -f "$src" ]; then
+        sudo rm -f "$dst"
+        sudo cp "$src" "$dst"
+    fi
+done
 
 if id "greeter" &>/dev/null; then
-    echo "==> Настройка прав пользователя greeter..."
     sudo usermod -aG video,input greeter
+    sudo chown -R greeter:greeter "$GREETD_DEST" /var/log/regreet /var/lib/regreet
+    sudo chmod -R 755 "$GREETD_DEST" /var/log/regreet /var/lib/regreet
 fi
 
-echo "==> Активация greetd.service в systemd..."
 sudo systemctl enable greetd.service
-
-echo "==> Настройка завершена успешно!"

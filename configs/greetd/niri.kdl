@@ -1,8 +1,11 @@
 // Конфигурация Niri для экрана входа (greetd + ReGreet)
-spawn-sh-at-startup "regreet; niri msg action quit --skip-confirmation"
+
+spawn-sh-at-startup "regreet; sleep 0.5; niri msg action quit --skip-confirmation"
+
 hotkey-overlay {
     skip-at-startup
 }
+
 cursor {
     xcursor-theme "Adwaita"
     xcursor-size 24
