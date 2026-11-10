@@ -2,16 +2,16 @@ mod recipe;
 
 use anyhow::{Result, anyhow};
 use inquirers::{
-    prompt::{Prompt, run_prompt},
-    prompts::input::Input,
+    prompt::Prompt,
+    prompts::{checkbox::Checkbox, input::Input, select::Select},
 };
 use std::{
     env::{current_dir, var},
-    fs::read_dir,
+    fs::{self, read_dir},
     path::{Path, PathBuf},
 };
 
-use crate::recipe::Recipe;
+use crate::recipe::{Recipe, resolve_recipe};
 
 #[derive(Debug, Clone)]
 struct Config {
@@ -19,6 +19,12 @@ struct Config {
     recipe_path: PathBuf,
 
     recipe_content: Recipe,
+}
+
+impl ToString for Config {
+    fn to_string(&self) -> String {
+        self.name.to_string()
+    }
 }
 
 fn get_all_recipes(src_path: impl AsRef<Path>) -> Result<Vec<Config>> {
@@ -48,8 +54,11 @@ fn get_all_recipes(src_path: impl AsRef<Path>) -> Result<Vec<Config>> {
         })
         .collect())
 }
-
-fn main() -> Result<()> {
+struct ConfigurerPaths {
+    src_path: PathBuf,
+    dest_path: PathBuf,
+}
+fn request_config_paths() -> Result<ConfigurerPaths> {
     let default_config_src_path = current_dir()?
         .parent()
         .ok_or(anyhow!("No parent"))?
@@ -71,12 +80,38 @@ fn main() -> Result<()> {
         .run()?,
     );
 
-    let configs = get_all_recipes(&default_config_src_path)?;
+    Ok(ConfigurerPaths {
+        src_path: config_src_path,
+        dest_path: config_dest_path,
+    })
+}
 
-    for config in configs {
-        config.recipe_content.resolve(
-            config_src_path.join(&config.name),
-            config_dest_path.join(&config.name),
+fn get_test_dest_path() -> Result<PathBuf> {
+    let test_dest_path = current_dir()?.join("sandbox").join(".config");
+    if !test_dest_path.exists() {
+        fs::create_dir_all(&test_dest_path)?;
+    }
+    Ok(test_dest_path)
+}
+
+fn main() -> Result<()> {
+    let mut args = std::env::args().skip(1);
+    let configurer_paths = request_config_paths()?;
+
+    let configs = get_all_recipes(&configurer_paths.src_path)?;
+    let configs_to_link = Checkbox::new("Select configs:", configs).run()?;
+
+    let test_dest_path = get_test_dest_path()?;
+    for config in configs_to_link {
+        resolve_recipe(
+            &config.recipe_content,
+            &config.name,
+            &configurer_paths.src_path,
+            if args.next().is_some() {
+                &test_dest_path
+            } else {
+                &configurer_paths.dest_path
+            },
         )?;
     }
 

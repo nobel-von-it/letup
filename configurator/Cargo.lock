@@ -193,7 +193,7 @@ dependencies = [
 [[package]]
 name = "inquirers"
 version = "0.1.0"
-source = "git+https://codeberg.org/nimirus/inquirers.git#62bc7af264d1865515c047a3f781773520c875af"
+source = "git+https://codeberg.org/nimirus/inquirers.git#dda31b3cb560baac94ce1f201550411c6e2d2ebc"
 dependencies = [
  "crossterm",
  "unicode-width",
