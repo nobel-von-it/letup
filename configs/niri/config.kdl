@@ -86,7 +86,7 @@ spawn-at-startup "kdeconnectd"
 // spawn-at-startup "gsettings" "set" "org.gnome.desktop.interface" "icon-theme" "Papirus-Dark"
 //
 // spawn-at-startup "brightnessctl" "set" "30%"
-// spawn-at-startup "syncthing" "--no-browser"
+spawn-at-startup "syncthing" "--no-browser"
 
 spawn-at-startup "happ"
 spawn-at-startup "alacritty"
