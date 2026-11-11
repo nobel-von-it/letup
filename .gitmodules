@@ -4,9 +4,6 @@
 [submodule ".wrappers/parp"]
 	path = .wrappers/parp
 	url = ssh://git@codeberg.org/nimirus/parp.git
-[submodule ".wrappers/rcma"]
-	path = .wrappers/rcma
-	url = git@github.com:nobel-von-it/rcma.git
 [submodule "mo-scripts"]
 	path = mo-scripts
 	url = ssh://git@codeberg.org/nimirus/mo-scripts.git
