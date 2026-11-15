@@ -120,3 +120,22 @@ window#waybar {
     border-radius: 8px;
     margin: 4px 0 4px 8px;
 }
+
+#custom-reer {
+    padding: 0 12px;
+    background-color: @bg;
+    border-left: 1px solid @dark_grey;
+    color: @cyan;
+}
+
+#custom-reer.playing {
+    color: @green;
+}
+
+#custom-reer.paused {
+    color: @yellow;
+}
+
+#custom-reer.stopped {
+    color: @grey;
+}

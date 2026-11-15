@@ -9,6 +9,7 @@
         "niri/window"
     ],
     "modules-center": [
+        "custom/reer",
         "clock",
         "custom/weather"
     ],
@@ -46,6 +47,17 @@
     "niri/language": {
         "format": "󰌌 {}"
     },
+    "custom/reer": {
+        "exec": "reer waybar",
+        "return-type": "json",
+        "on-click": "reer toggle",
+        "on-click-right": "reer next-track",
+        "on-click-middle": "reer prev-track",
+        "on-scroll-up": "reer vol+",
+        "on-scroll-down": "reer vol-",
+        "tooltip": true
+    },
+
     "custom/weather": {
         "format": "{}",
         "tooltip": true,
