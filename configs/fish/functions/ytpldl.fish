@@ -5,11 +5,13 @@ function ytpldl --wraps='yt-dlp' --description 'Download YouTube playlist/channe
     end
 
     yt-dlp \
-        -f 'ba' \
+        -f 'ba[protocol^=m3u8]/w[acodec=mp4a.40.2][protocol^=m3u8]/ba/b' \
+        --extractor-args 'youtube:player_client=web_safari' \
         --extract-audio \
         --audio-format mp3 \
         --audio-quality 0 \
         --yes-playlist \
+        --ignore-errors \
         --embed-metadata \
         --embed-thumbnail \
         --ppa 'EmbedThumbnail+ffmpeg_o:-c:v mjpeg -vf crop=ih:ih' \
