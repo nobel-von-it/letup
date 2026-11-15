@@ -6,64 +6,26 @@ use inquirers::{
     prompts::{checkbox::Checkbox, input::Input, select::Select},
 };
 use std::{
-    env::{current_dir, var},
+    env::{self, current_dir, var},
     fs::{self, read_dir},
     path::{Path, PathBuf},
 };
 
-use crate::recipe::{Recipe, resolve_recipe};
+use crate::recipe::{
+    PathContext, collect_configs_meta_info, load_configs_to_recipes, resolve_loaded_recipes,
+};
 
-#[derive(Debug, Clone)]
-struct Config {
-    name: String,
-    recipe_path: PathBuf,
-
-    recipe_content: Recipe,
-}
-
-impl std::fmt::Display for Config {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(f, "{}", self.name)
-    }
-}
-
-fn get_all_recipes(src_path: impl AsRef<Path>) -> Result<Vec<Config>> {
-    Ok(read_dir(src_path.as_ref())?
-        .flatten()
-        .filter_map(|e| {
-            if let Ok(ft) = e.file_type()
-                && ft.is_dir()
-            {
-                Some(e.path())
-            } else {
-                None
-            }
-        })
-        .filter_map(|p| {
-            let recipe_path = p.join(".recipe.toml");
-            if !recipe_path.exists() {
-                return None;
-            }
-            let name = p.file_name()?.to_str()?.to_string();
-            let recipe = Recipe::read(&recipe_path).ok()?;
-            Some(Config {
-                name,
-                recipe_path,
-                recipe_content: recipe,
-            })
-        })
-        .collect())
-}
 struct ConfigurerPaths {
     src_path: PathBuf,
     dest_path: PathBuf,
 }
-fn request_config_paths() -> Result<ConfigurerPaths> {
+fn request_path_context() -> Result<PathContext> {
+    let home = PathBuf::from(env::var("HOME")?);
     let default_config_src_path = current_dir()?
         .parent()
         .ok_or(anyhow!("No parent"))?
         .join("configs");
-    let default_config_dest_path = PathBuf::from(var("HOME")?).join(".configs");
+    let default_config_dest_path = home.join(".configs");
 
     let config_src_path = PathBuf::from(
         Input::new(
@@ -80,9 +42,10 @@ fn request_config_paths() -> Result<ConfigurerPaths> {
         .run()?,
     );
 
-    Ok(ConfigurerPaths {
-        src_path: config_src_path,
-        dest_path: config_dest_path,
+    Ok(PathContext {
+        src_root: config_src_path,
+        dest: config_dest_path,
+        home,
     })
 }
 
@@ -94,25 +57,60 @@ fn get_test_dest_path() -> Result<PathBuf> {
     Ok(test_dest_path)
 }
 
-fn main() -> Result<()> {
+#[derive(Default, Clone, Copy, Debug)]
+enum MainAction {
+    #[default]
+    Up,
+    Down,
+    Move,
+}
+
+impl<S: AsRef<str>> From<S> for MainAction {
+    fn from(s: S) -> Self {
+        use MainAction::*;
+        match s.as_ref() {
+            "up" => Up,
+            "down" => Down,
+            "move" => Move,
+            str => panic!("No command with label {str} is supported"),
+        }
+    }
+}
+
+fn parse_args() -> MainAction {
     let mut args = std::env::args().skip(1);
-    let configurer_paths = request_config_paths()?;
+    if let Some(action) = args.next() {
+        MainAction::from(action)
+    } else {
+        MainAction::default()
+    }
+}
 
-    let configs = get_all_recipes(&configurer_paths.src_path)?;
-    let configs_to_link = Checkbox::new("Select configs:", configs).run()?;
+fn link_action() -> Result<()> {
+    let ctx = request_path_context()?;
 
-    let test_dest_path = get_test_dest_path()?;
-    for config in configs_to_link {
-        resolve_recipe(
-            &config.recipe_content,
-            &config.name,
-            &configurer_paths.src_path,
-            if args.next().is_some() {
-                &test_dest_path
-            } else {
-                &configurer_paths.dest_path
-            },
-        )?;
+    let config_infos = collect_configs_meta_info(&ctx.src_root)?;
+    let loaded_recipes = load_configs_to_recipes(config_infos)?;
+    let resolved_packages = resolve_loaded_recipes(loaded_recipes, &ctx)?;
+    let configs_to_link = Checkbox::new("Select configs:", resolved_packages).run()?;
+
+    let test = true;
+
+    if test {
+        for (i, cl) in configs_to_link.iter().enumerate() {
+            println!("{}, {:#?}", i, cl);
+        }
+        return Ok(());
+    }
+
+    Ok(())
+}
+
+fn main() -> Result<()> {
+    let action = parse_args();
+    match action {
+        MainAction::Up => link_action()?,
+        _ => (),
     }
 
     Ok(())
