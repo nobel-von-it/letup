@@ -2,6 +2,11 @@
 
 prefer-no-csd
 
+environment {
+    GTK_THEME "Adwaita:dark"
+    QT_QPA_PLATFORMTHEME "gtk3"
+}
+
 input {
     keyboard {
         xkb {
@@ -14,8 +19,7 @@ input {
         natural-scroll
     }
     mouse {
-        accel-speed -0.05
-        accel-profile "flat"
+        accel-speed -0.25
     }
 }
 
@@ -81,17 +85,22 @@ spawn-at-startup "kdeconnectd"
 //     "resume" "niri msg action power-on-monitors" \
 //     "before-sleep" "sh -c 'playerctl pause; swaylock -f'"
 
-// Форсируем темную тему для GTK приложений (и браузеров)
-// spawn-at-startup "gsettings" "set" "org.gnome.desktop.interface" "color-scheme" "prefer-dark"
-// spawn-at-startup "gsettings" "set" "org.gnome.desktop.interface" "gtk-theme" "Adwaita-dark"
-// spawn-at-startup "gsettings" "set" "org.gnome.desktop.interface" "icon-theme" "Papirus-Dark"
+// Форсируем темную тему для GTK, Qt и браузеров (через dconf и xdg-desktop-portal)
+spawn-at-startup "gsettings" "set" "org.gnome.desktop.interface" "color-scheme" "prefer-dark"
+spawn-at-startup "gsettings" "set" "org.gnome.desktop.interface" "gtk-theme" "Adwaita-dark"
+spawn-at-startup "gsettings" "set" "org.gnome.desktop.interface" "icon-theme" "breeze-dark"
+
+// Dolphin как файловый менеджер по умолчанию (MIME + D-Bus FileManager1)
+spawn-at-startup "xdg-mime" "default" "org.kde.dolphin.desktop" "inode/directory"
+spawn-at-startup "sh" "-c" "mkdir -p ~/.local/share/dbus-1/services && printf '[D-BUS Service]\\nName=org.freedesktop.FileManager1\\nExec=/usr/bin/dolphin --daemon\\n' > ~/.local/share/dbus-1/services/org.freedesktop.FileManager1.service"
+spawn-at-startup "dolphin" "--daemon"
 //
 // spawn-at-startup "brightnessctl" "set" "30%"
-// spawn-at-startup "syncthing" "--no-browser"
+spawn-at-startup "syncthing" "--no-browser"
 
-// spawn-at-startup "kitty"
-// spawn-at-startup "obsidian"
-// spawn-at-startup "firefox"
+spawn-at-startup "happ"
+spawn-at-startup "alacritty"
+spawn-at-startup "firefox"
 // spawn-at-startup "koala-clash"
 // spawn-at-startup "Telegram"
 

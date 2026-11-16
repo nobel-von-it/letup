@@ -31,4 +31,19 @@ else
     echo "⚠️  Локальный SSH-ключ ~/.ssh/id_ed25519 не найден. Настройка core.sshCommand пропущена."
 fi
 
-echo "✅ Git успешно настроен для подписи коммитов локальным ключом $GPG_KEY_ID"
+# 5. Исключение для Obsidian (отключение GPG для заметок)
+VAULT_DIR="${MO_BASE_PATH:-$HOME/Documents/MagnumOpus}"
+mkdir -p "$HOME/.config/git"
+cat << 'EOF' > "$HOME/.config/git/obsidian.gitconfig"
+[commit]
+	gpgsign = false
+EOF
+
+git config --global 'includeIf.gitdir:~/Documents/.path' '~/.config/git/obsidian.gitconfig'
+
+if [ -d "$VAULT_DIR/.git" ]; then
+    git -C "$VAULT_DIR" config commit.gpgsign false
+    echo "✅ GPG-подпись отключена локально в $VAULT_DIR"
+fi
+
+echo "✅ Git успешно настроен для подписи коммитов ключом $GPG_KEY_ID (для хранилищ в ~/Documents/ GPG отключен)"

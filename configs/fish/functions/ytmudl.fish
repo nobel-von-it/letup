@@ -5,7 +5,8 @@ function ytmudl --wraps='yt-dlp' --description 'Download YouTube video as MP3 in
     end
 
     yt-dlp \
-        -f 'ba' \
+        -f 'ba[protocol^=m3u8]/w[acodec=mp4a.40.2][protocol^=m3u8]/ba/b' \
+        --extractor-args 'youtube:player_client=web_safari' \
         --extract-audio \
         --audio-format mp3 \
         --audio-quality 0 \
