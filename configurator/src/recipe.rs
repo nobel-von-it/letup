@@ -1,12 +1,10 @@
 use std::{
     collections::HashMap,
     fs::{self},
-    ops::Deref,
     path::{Path, PathBuf},
 };
 
 use anyhow::Result;
-use inquirers::style::AnsiStyle;
 use serde::Deserialize;
 
 #[derive(Deserialize, Debug, Copy, Clone, Default)]
@@ -23,7 +21,7 @@ pub struct PackageMeta {
 }
 
 #[derive(Deserialize, Debug, Clone)]
-pub struct Hooks {
+pub struct RawHooks {
     pre_link: Option<Vec<String>>,
     post_link: Option<Vec<String>>,
 }
@@ -32,7 +30,7 @@ pub struct Hooks {
 pub struct RawRecipe {
     pub package: Option<PackageMeta>,
     pub mappings: Option<HashMap<PathBuf, PathBuf>>,
-    pub hooks: Option<Hooks>,
+    pub hooks: Option<RawHooks>,
 }
 
 #[derive(Debug, Clone)]
@@ -166,10 +164,13 @@ pub struct PathContext {
     pub dest: PathBuf,
     pub home: PathBuf,
 }
-pub fn run_hooks(hooks: &[String]) -> Result<()> {
-    let sh = xshell::Shell::new()?;
+pub fn run_hooks(sh: &xshell::Shell, hooks: &[String]) -> Result<()> {
     for cmd in hooks {
-        sh.cmd("bash").arg("-c").arg(cmd).run()?;
+        sh.cmd("bash")
+            .arg("-c")
+            .arg(cmd)
+            .run()
+            .map_err(|e| anyhow::anyhow!("Run command {} failed with error {}", cmd, e))?;
     }
     Ok(())
 }
@@ -198,6 +199,42 @@ impl std::fmt::Display for ResolvedPackage {
             self.links.len()
         )
     }
+}
+
+fn apply_resolved_package(resolved_package: ResolvedPackage, ctx: &PathContext) -> Result<()> {
+    let sh = xshell::Shell::new()?;
+    let _guard1 = sh.push_env("SRC", &ctx.src_root);
+    let _guard2 = sh.push_env("DEST", &ctx.dest);
+
+    let ResolvedPackage {
+        name,
+        recipe_path,
+        linking_type,
+        pre_hooks,
+        post_hooks,
+        links,
+    } = resolved_package;
+    run_hooks(&sh, &pre_hooks)?;
+    match linking_type {
+        LinkingType::Symlink => {
+            for l in links {
+                create_unix_symlink(l.from, l.to, true)?;
+            }
+        }
+        LinkingType::Hardlink => {}
+    }
+    run_hooks(&sh, &post_hooks)?;
+    Ok(())
+}
+
+pub fn apply_resolved_packages(
+    resolved_packages: Vec<ResolvedPackage>,
+    ctx: &PathContext,
+) -> Vec<Result<()>> {
+    resolved_packages
+        .into_iter()
+        .map(|rp| apply_resolved_package(rp, ctx))
+        .collect()
 }
 
 #[derive(Debug, Clone)]

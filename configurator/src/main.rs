@@ -3,22 +3,18 @@ mod recipe;
 use anyhow::{Result, anyhow};
 use inquirers::{
     prompt::Prompt,
-    prompts::{checkbox::Checkbox, input::Input, select::Select},
+    prompts::{checkbox::Checkbox, path_input::PathInput},
 };
 use std::{
-    env::{self, current_dir, var},
-    fs::{self, read_dir},
-    path::{Path, PathBuf},
+    env::{self, current_dir},
+    path::PathBuf,
 };
 
 use crate::recipe::{
-    PathContext, collect_configs_meta_info, load_configs_to_recipes, resolve_loaded_recipes,
+    PathContext, apply_resolved_packages, collect_configs_meta_info, load_configs_to_recipes,
+    resolve_loaded_recipes,
 };
 
-struct ConfigurerPaths {
-    src_path: PathBuf,
-    dest_path: PathBuf,
-}
 fn request_path_context() -> Result<PathContext> {
     let home = PathBuf::from(env::var("HOME")?);
     let default_config_src_path = current_dir()?
@@ -28,14 +24,14 @@ fn request_path_context() -> Result<PathContext> {
     let default_config_dest_path = home.join(".configs");
 
     let config_src_path = PathBuf::from(
-        Input::new(
+        PathInput::new(
             "Enter source directory:",
             Some(&default_config_src_path.to_string_lossy()),
         )
         .run()?,
     );
     let config_dest_path = PathBuf::from(
-        Input::new(
+        PathInput::new(
             "Enter destination directory:",
             Some(&default_config_dest_path.to_string_lossy()),
         )
@@ -47,14 +43,6 @@ fn request_path_context() -> Result<PathContext> {
         dest: config_dest_path,
         home,
     })
-}
-
-fn get_test_dest_path() -> Result<PathBuf> {
-    let test_dest_path = current_dir()?.join("sandbox").join(".config");
-    if !test_dest_path.exists() {
-        fs::create_dir_all(&test_dest_path)?;
-    }
-    Ok(test_dest_path)
 }
 
 #[derive(Default, Clone, Copy, Debug)]
@@ -94,15 +82,10 @@ fn link_action() -> Result<()> {
     let resolved_packages = resolve_loaded_recipes(loaded_recipes, &ctx)?;
     let configs_to_link = Checkbox::new("Select configs:", resolved_packages).run()?;
 
-    let test = true;
-
-    if test {
-        for (i, cl) in configs_to_link.iter().enumerate() {
-            println!("{}, {:#?}", i, cl);
-        }
-        return Ok(());
+    let errors = apply_resolved_packages(configs_to_link, &ctx);
+    for error in errors {
+        println!("{error:?}")
     }
-
     Ok(())
 }
 

@@ -73,6 +73,8 @@ spawn-at-startup "noctalia"
 spawn-at-startup "xwayland-satellite"
 spawn-at-startup "sh" "-c" "for a in /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1 /usr/lib/polkit-kde-authentication-agent-1; do [ -x \"$a\" ] && exec \"$a\"; done"
 spawn-at-startup "kdeconnectd"
+spawn-at-startup "/usr/lib/pam_kwallet_init"
+spawn-at-startup "kwalletd6"
 
  // spawn-at-startup "sh" "-c" "awww-daemon & sleep 0.5 && awww img /home/nimirus/Git/letup/wallpaper.jpg"
  spawn-at-startup "awww-daemon"
