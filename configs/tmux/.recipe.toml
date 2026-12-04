@@ -1,0 +1,3 @@
+[hooks]
+pre_link = [ "git clone --depth=1 https://github.com/tmux-plugins/tpm $DEST/tmux/plugins/tpm"]
+post_link = [ "$DEST/tmux/plugins/tpm/bin/install_plugins"]

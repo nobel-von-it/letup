@@ -69,7 +69,7 @@ window#waybar {
     border-radius: 6px;
 }
 
-#cpu, #memory, #disk, #pulseaudio, #battery, #language, #network, #custom-wifitemp, #clock, #tray, #custom-power, #custom-weather {
+#cpu, #memory, #disk, #pulseaudio, #battery, #language, #custom-reji, #network, #custom-wifitemp, #clock, #tray, #custom-power, #custom-weather {
     padding: 0 12px;
     background-color: @bg;
     border-left: 1px solid @dark_grey;
@@ -81,6 +81,10 @@ window#waybar {
 #disk { color: @yellow; }
 #pulseaudio { color: @magenta; }
 #language { color: @magenta; font-weight: 800; }
+#custom-reji { font-weight: 800; }
+#custom-reji.en { color: @blue; }
+#custom-reji.ru { color: @magenta; }
+#custom-reji.jp { color: @red; }
 #network { color: @green; }
 #custom-wifitemp { color: @green; font-size: 12px; }
 #clock { color: @blue; border-left: none; }

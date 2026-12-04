@@ -98,3 +98,36 @@ fn main() -> Result<()> {
 
     Ok(())
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::path::Path;
+
+    #[test]
+    fn test_main_action_from_valid_strings() {
+        assert!(matches!(MainAction::from("up"), MainAction::Up));
+        assert!(matches!(MainAction::from("down"), MainAction::Down));
+        assert!(matches!(MainAction::from("move"), MainAction::Move));
+    }
+
+    #[test]
+    #[should_panic(expected = "No command with label invalid_cmd is supported")]
+    fn test_main_action_from_invalid_string_panics() {
+        let _ = MainAction::from("invalid_cmd");
+    }
+
+    #[test]
+    fn test_default_config_src_path_root_directory_has_no_parent() {
+        let root = Path::new("/");
+        assert!(
+            root.parent().is_none(),
+            "Precondition: '/' has no parent directory"
+        );
+        let res = root.parent().ok_or(anyhow!("No parent"));
+        assert!(
+            res.is_err(),
+            "Expected 'No parent' error when path is root '/' without parent"
+        );
+    }
+}

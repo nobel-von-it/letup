@@ -14,7 +14,7 @@
         "custom/weather"
     ],
     "modules-right": [
-        "niri/language",
+        "custom/reji",
         "cpu",
         "memory",
         "disk",
@@ -44,8 +44,11 @@
         "max-length": 50,
         "separate-outputs": true
     },
-    "niri/language": {
-        "format": "󰌌 {}"
+    "custom/reji": {
+        "exec": "/home/nimirus/Git/reji/target/release/reji watch",
+        "return-type": "json",
+        "restart-interval": 2,
+        "on-click": "/home/nimirus/Git/reji/target/release/reji switch"
     },
     "custom/reer": {
         "exec": "reer waybar",

@@ -8,12 +8,12 @@ environment {
 }
 
 input {
-    keyboard {
-        xkb {
-            layout "us,ru"
-            options "grp:win_space_toggle"
-        }
-    }
+    // keyboard {
+    //     xkb {
+    //         layout "us,ru"
+    //         options "grp:win_space_toggle"
+    //     }
+    // }
     touchpad {
         tap
         natural-scroll
@@ -78,6 +78,7 @@ spawn-at-startup "kwalletd6"
 
  // spawn-at-startup "sh" "-c" "awww-daemon & sleep 0.5 && awww img /home/nimirus/Git/letup/wallpaper.jpg"
  spawn-at-startup "awww-daemon"
+spawn-at-startup "/home/nimirus/Git/reji/target/release/reji"
 // spawn-at-startup "fcitx5" "-d"
 // spawn-at-startup "blueman-applet"
 // spawn-at-startup "lxqt-policykit-agent"
@@ -241,7 +242,7 @@ binds {
     Mod+Shift+Comma { spawn-sh "noctalia msg settings-toggle"; }
     Mod+C { close-window; }
     Mod+Shift+E { quit; }
-
+    Mod+Space repeat=false { spawn "/home/nimirus/Git/reji/target/release/reji" "switch"; }
     Print { spawn "sh" "-c" "grim -g \"$(slurp)\" - | wl-copy"; }
     Shift+Print { spawn "~/.config/niri/scripts/ai-ocr.sh"; }
     Mod+N { spawn "networkmanager_dmenu"; }
