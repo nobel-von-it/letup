@@ -195,7 +195,7 @@ fi
 if [ "$MIN_INSTALL" = false ]; then
     echo "Installing Desktop components (Niri)..."
     # Base GUI packages
-    GUI_PACKAGES="niri xdg-desktop-portal-gnome polkit-gnome qt5-wayland qt6-wayland alacritty waybar fuzzel mako swaybg greetd greetd-tuigreet nwg-look kvantum"
+    GUI_PACKAGES="niri xdg-desktop-portal-gnome polkit-gnome qt5-wayland qt6-wayland alacritty noctalia luciole gvfs gvfs-smb ffmpegthumbnailer xdg-terminal-exec fuzzel swaybg greetd greetd-tuigreet nwg-look kvantum"
     
     if [ "$HW_PROFILE" = "amd-nvidia" ]; then
         echo "Installing NVIDIA specific packages..."

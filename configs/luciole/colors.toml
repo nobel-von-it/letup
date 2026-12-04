@@ -1,0 +1,71 @@
+# Melancholy palette for Luciole (same colors as the Noctalia palette).
+
+[colors]
+primary            = "#7a8ca3"
+on_primary         = "#1a1c23"
+primary_container  = "#4b5263"
+on_primary_container = "#aab1be"
+
+secondary          = "#889ca6"
+on_secondary       = "#1a1c23"
+secondary_container = "#4b5263"
+on_secondary_container = "#aab1be"
+
+tertiary           = "#9e8ba3"
+on_tertiary        = "#1a1c23"
+tertiary_container = "#4b5263"
+on_tertiary_container = "#c7b3cb"
+
+error              = "#b07b7b"
+on_error           = "#1a1c23"
+error_container    = "#4b5263"
+on_error_container = "#d8a5a5"
+
+surface            = "#1a1c23"
+surface_container_low      = "#171920"
+surface_container          = "#2c323c"
+surface_container_high     = "#343a46"
+surface_container_highest  = "#3d4451"
+on_surface         = "#aab1be"
+on_surface_variant = "#889ca6"
+
+outline_variant    = "#4b5263"
+hover              = "#4b5263"
+on_hover           = "#aab1be"
+shadow             = "#12141a"
+scrim              = "#12141a"
+
+[dark]
+primary            = "#7a8ca3"
+on_primary         = "#1a1c23"
+primary_container  = "#4b5263"
+on_primary_container = "#aab1be"
+
+secondary          = "#889ca6"
+on_secondary       = "#1a1c23"
+secondary_container = "#4b5263"
+on_secondary_container = "#aab1be"
+
+tertiary           = "#9e8ba3"
+on_tertiary        = "#1a1c23"
+tertiary_container = "#4b5263"
+on_tertiary_container = "#c7b3cb"
+
+error              = "#b07b7b"
+on_error           = "#1a1c23"
+error_container    = "#4b5263"
+on_error_container = "#d8a5a5"
+
+surface            = "#1a1c23"
+surface_container_low      = "#171920"
+surface_container          = "#2c323c"
+surface_container_high     = "#343a46"
+surface_container_highest  = "#3d4451"
+on_surface         = "#aab1be"
+on_surface_variant = "#889ca6"
+
+outline_variant    = "#4b5263"
+hover              = "#4b5263"
+on_hover           = "#aab1be"
+shadow             = "#12141a"
+scrim              = "#12141a"

@@ -1,0 +1,22 @@
+# Luciole file manager settings.
+# Declarative base; changes made in Settings go to
+# ~/.local/state/luciole/settings.toml and win over these values.
+schema_version = 1
+
+[browser]
+view_mode            = "list"
+show_hidden          = false
+show_preview         = true
+preview_width        = 320
+single_window        = true
+restore_last_window  = true
+color_scheme         = "auto"   # uses colors.toml ([colors] table)
+background_opacity   = 1.0
+corner_radius_scale  = 1.0
+confirm_permanent_deletion = true
+
+# File picker windows.
+chooser_view_mode    = "list"
+chooser_show_preview = true
+chooser_start_folder = "last"
+chooser_show_hidden  = false

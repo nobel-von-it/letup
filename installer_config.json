@@ -27,10 +27,12 @@
           ],
           "configs": [
             "niri",
-            "waybar",
+            "noctalia",
+            "luciole",
+            "xdg-desktop-portal",
+            "mimeapps.list",
             "ironbar",
             "fuzzel",
-            "mako",
             "swaylock"
           ]
         },

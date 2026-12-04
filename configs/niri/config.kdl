@@ -67,10 +67,11 @@ layout {
 }
 
 // == АВТОЗАПУСК ==
-spawn-at-startup "waybar"
-spawn-at-startup "mako"
+// Noctalia replaces both waybar and mako (it ships its own bar and
+// notification daemon).
+spawn-at-startup "noctalia"
 spawn-at-startup "xwayland-satellite"
-spawn-at-startup "/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1"
+spawn-at-startup "sh" "-c" "for a in /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1 /usr/lib/polkit-kde-authentication-agent-1; do [ -x \"$a\" ] && exec \"$a\"; done"
 spawn-at-startup "kdeconnectd"
 
  // spawn-at-startup "sh" "-c" "awww-daemon & sleep 0.5 && awww img /home/nimirus/Git/letup/wallpaper.jpg"
@@ -90,11 +91,10 @@ spawn-at-startup "gsettings" "set" "org.gnome.desktop.interface" "color-scheme" 
 spawn-at-startup "gsettings" "set" "org.gnome.desktop.interface" "gtk-theme" "Adwaita-dark"
 spawn-at-startup "gsettings" "set" "org.gnome.desktop.interface" "icon-theme" "breeze-dark"
 
-// Dolphin как файловый менеджер по умолчанию (MIME + D-Bus FileManager1)
-spawn-at-startup "xdg-mime" "default" "org.kde.dolphin.desktop" "inode/directory"
-spawn-at-startup "sh" "-c" "mkdir -p ~/.local/share/dbus-1/services && printf '[D-BUS Service]\\nName=org.freedesktop.FileManager1\\nExec=/usr/bin/dolphin --daemon\\n' > ~/.local/share/dbus-1/services/org.freedesktop.FileManager1.service"
-spawn-at-startup "dolphin" "--daemon"
-//
+// Luciole is the default file manager and file picker.
+// inode/directory is set in ~/.config/mimeapps.list, and Luciole ships the
+// org.freedesktop.FileManager1 D-Bus service itself.
+
 // spawn-at-startup "brightnessctl" "set" "30%"
 spawn-at-startup "syncthing" "--no-browser"
 
@@ -207,12 +207,36 @@ window-rule {
     clip-to-geometry true
 }
 
+// Noctalia settings window floats like the other dialogs.
+window-rule {
+    match app-id="dev.noctalia.Noctalia"
+    open-floating true
+    default-column-width { fixed 1080; }
+    default-window-height { fixed 920; }
+}
+
+// Luciole's Open/Save dialogs are floating dialogs, not tiled windows.
+window-rule {
+    match app-id="dev.noctalia.luciole-chooser"
+    open-floating true
+    default-column-width { proportion 0.55; }
+    default-window-height { proportion 0.7; }
+}
+
+debug {
+    // Allows notification actions and window activation from Noctalia.
+    honor-xdg-activation-with-invalid-serial
+}
+
 // == БИНДЫ ==
 binds {
     Mod+Shift+Slash { show-hotkey-overlay; }
     // Mod+Return { spawn "alacritty" "-e" "sh" "-c" "tmux a || tmux"; }
     Mod+Return { spawn "alacritty"; }
     Mod+P { spawn "fuzzel"; }
+    Mod+E { spawn "luciole"; }
+    Mod+S { spawn-sh "noctalia msg panel-toggle control-center"; }
+    Mod+Shift+Comma { spawn-sh "noctalia msg settings-toggle"; }
     Mod+C { close-window; }
     Mod+Shift+E { quit; }
 

@@ -5,8 +5,12 @@ polkit-gnome
 brightnessctl
 fish
 playerctl
-mako
-waybar
+noctalia
+luciole
+gvfs
+gvfs-smb
+ffmpegthumbnailer
+xdg-terminal-exec
 swww
 grim
 slurp

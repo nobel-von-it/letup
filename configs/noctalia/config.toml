@@ -1,0 +1,211 @@
+# Noctalia Shell configuration.
+# Recreates the old Waybar bar: flat full-width 34px bar, Melancholy palette,
+# same widget order and per-module colors.
+# Docs: https://docs.noctalia.dev/
+# Palette: palettes/Melancholy.json
+
+[shell]
+font_family   = "JetBrainsMono Nerd Font"
+time_format   = "{:%H:%M}"
+date_format   = "%F"
+show_location = false
+
+[theme]
+mode           = "dark"
+source         = "custom"
+custom_palette = "Melancholy"
+
+# Weather for the same city the old waybar weather script used.
+[location]
+auto_locate = false
+latitude    = 56.0106
+longitude   = 92.8526
+
+[weather]
+enabled         = true
+refresh_minutes = 30
+unit            = "celsius"
+effects         = false
+
+# Keep awww as the wallpaper daemon; Noctalia should not draw its own.
+[wallpaper]
+enabled = false
+
+# Keep swaylock as the lock screen.
+[lockscreen]
+enabled = false
+
+# ---------------------------------------------------------------------------
+# Bar
+# ---------------------------------------------------------------------------
+
+[bar.main]
+layer              = "top"
+position           = "top"
+thickness          = 34
+background_opacity = 1.0
+compositor_blur    = false
+border             = "#2c323c"
+border_width       = 2
+radius             = 0
+concave_edge_corners = false
+margin_ends        = 0
+margin_edge        = 0
+padding            = 8
+widget_spacing     = 4
+scale              = 1.0
+font_scale         = 1.0
+font_weight        = 600
+font_family        = "JetBrainsMono Nerd Font"
+shadow             = false
+auto_hide          = false
+reserve_space      = true
+capsule            = false
+hover_highlight    = true
+show_tooltip       = true
+
+start  = ["launcher", "workspaces", "active_window"]
+center = ["media", "clock", "weather"]
+end    = ["keyboard_layout", "cpu", "memory", "disk", "network", "net_rx", "volume", "battery", "tray", "power"]
+
+# -- Left -------------------------------------------------------------------
+
+# Same behaviour as waybar: Arch glyph, opens fuzzel, dark rounded capsule.
+[widget.launcher]
+type            = "custom_button"
+custom_label    = "󰣇"
+show_glyph      = false
+tooltip         = "Launcher"
+color           = "#7a8ca3"
+capsule         = true
+capsule_fill    = "#2c323c"
+capsule_radius  = 8
+
+[widget.launcher.actions]
+left = "exec fuzzel"
+
+# Niri workspace names are "1-main".."4-sys"; show the leading number.
+[widget.workspaces]
+type            = "workspaces"
+style           = "minimal"
+show_labels     = true
+label_source    = "id"
+max_label_chars = 1
+focused_color   = "#7a8ca3"
+occupied_color  = "#aab1be"
+empty_color     = "#4b5263"
+urgent_color    = "#b07b7b"
+capsule         = true
+capsule_fill    = "#2c323c"
+capsule_radius  = 8
+
+[widget.active_window]
+type       = "active_window"
+display    = "text_only"
+max_length = 50
+color      = "#aab1be"
+
+# -- Center -----------------------------------------------------------------
+
+# Replaces waybar's custom/reer module with the native MPRIS media widget.
+[widget.media]
+type              = "media"
+hide_when_no_media = true
+hide_album_art    = true
+title_scroll      = "on_hover"
+max_length        = 220
+color             = "#889ca6"
+
+[widget.clock]
+type           = "clock"
+format         = "󰃰 {:%H:%M  %F}"
+tooltip_format = "%A, %d %B %Y"
+color          = "#7a8ca3"
+
+[widget.weather]
+type             = "weather"
+show_condition   = false
+show_temperature = true
+color            = "#889ca6"
+
+# -- Right ------------------------------------------------------------------
+
+[widget.keyboard_layout]
+type         = "keyboard_layout"
+show_glyph   = false
+custom_label = "󰌌"
+show_label   = true
+display      = "short"
+color        = "#9e8ba3"
+
+[widget.cpu]
+type             = "sysmon"
+stat             = "cpu_usage"
+visualization    = "none"
+show_glyph       = false
+custom_label     = "󰻠"
+color            = "#7a8ca3"
+label_min_width  = 38
+
+[widget.memory]
+type             = "sysmon"
+stat             = "ram_pct"
+visualization    = "none"
+show_glyph       = false
+custom_label     = "󰍛"
+color            = "#889ca6"
+label_min_width  = 38
+
+[widget.disk]
+type             = "sysmon"
+stat             = "disk_used"
+path             = "/"
+visualization    = "none"
+show_glyph       = false
+custom_label     = "󰋊"
+color            = "#bfb48f"
+label_min_width  = 56
+
+[widget.network]
+type       = "network"
+show_label = false
+color      = "#8da18d"
+
+# waybar showed the download rate next to the connection icon.
+[widget.net_rx]
+type                         = "sysmon"
+stat                         = "net_rx"
+network_speed_compact        = true
+network_speed_decimal_places = 1
+visualization                = "none"
+show_glyph                   = false
+custom_label                 = "󰇚"
+color                        = "#8da18d"
+label_min_width              = 64
+
+[widget.volume]
+type         = "volume"
+show_glyph   = false
+custom_label = "󰕾"
+show_label   = true
+color        = "#9e8ba3"
+
+[widget.battery]
+type          = "battery"
+display_mode  = "glyph"
+show_label    = true
+label_content = "percent"
+
+[widget.tray]
+type = "tray"
+
+# Same behaviour as waybar: power glyph opens the fuzzel power menu.
+[widget.power]
+type         = "custom_button"
+custom_label = ""
+show_glyph   = false
+tooltip      = "Power"
+color        = "#b07b7b"
+
+[widget.power.actions]
+left = "exec ~/.config/niri/scripts/power-menu.sh"
