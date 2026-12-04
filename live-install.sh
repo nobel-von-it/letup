@@ -195,7 +195,8 @@ fi
 if [ "$MIN_INSTALL" = false ]; then
     echo "Installing Desktop components (Niri)..."
     # Base GUI packages
-    GUI_PACKAGES="niri xdg-desktop-portal-gnome polkit-gnome qt5-wayland qt6-wayland alacritty noctalia luciole gvfs gvfs-smb ffmpegthumbnailer xdg-terminal-exec fuzzel swaybg greetd greetd-tuigreet nwg-look kvantum"
+    # luciole-git comes from the AUR, so installer.py installs it after first boot.
+    GUI_PACKAGES="niri xdg-desktop-portal-gnome polkit-gnome qt5-wayland qt6-wayland alacritty noctalia gvfs gvfs-smb ffmpegthumbnailer xdg-terminal-exec fuzzel swaybg greetd greetd-tuigreet nwg-look kvantum"
     
     if [ "$HW_PROFILE" = "amd-nvidia" ]; then
         echo "Installing NVIDIA specific packages..."

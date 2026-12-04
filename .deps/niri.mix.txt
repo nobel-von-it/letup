@@ -6,7 +6,7 @@ brightnessctl
 fish
 playerctl
 noctalia
-luciole
+luciole-git
 gvfs
 gvfs-smb
 ffmpegthumbnailer
