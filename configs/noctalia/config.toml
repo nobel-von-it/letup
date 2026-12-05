@@ -1,211 +1,270 @@
-# Noctalia Shell configuration.
-# Recreates the old Waybar bar: flat full-width 34px bar, Melancholy palette,
-# same widget order and per-module colors.
-# Docs: https://docs.noctalia.dev/
-# Palette: palettes/Melancholy.json
+[bar.main]
+auto_hide = false
+background_opacity = 1.0
+border = "#2c323c"
+border_width = 2
+capsule = false
+center = [ "media", "clock", "weather" ]
+compositor_blur = false
+concave_edge_corners = false
+end = [ "tray", "widget", "wallhaven", "clipboard", "current", "bar", "battery", "volume" ]
+font_family = "JetBrainsMono Nerd Font"
+font_scale = 1.0
+font_weight = 600
+hover_highlight = true
+layer = "top"
+margin_edge = 0
+margin_ends = 0
+padding = 8
+position = "top"
+radius = 0
+reserve_space = true
+scale = 1.0
+shadow = false
+show_tooltip = true
+start = [ "launcher", "workspaces", "active_window" ]
+thickness = 34
+widget_spacing = 4
 
-[shell]
-font_family   = "JetBrainsMono Nerd Font"
-time_format   = "{:%H:%M}"
-date_format   = "%F"
-show_location = false
+[desktop_widgets]
+schema_version = 2
+widget_order = []
 
-[theme]
-mode           = "dark"
-source         = "custom"
-custom_palette = "Melancholy"
+    [desktop_widgets.grid]
+    cell_size = 16
+    major_interval = 4
+    visible = true
 
-# Weather for the same city the old waybar weather script used.
+    [desktop_widgets.widget]
+
+[dock]
+active_monitor_only = true
+smart_auto_hide = true
+
 [location]
 auto_locate = false
-latitude    = 56.0106
-longitude   = 92.8526
+latitude = 56.0106
+longitude = 92.8526
+
+[lockscreen]
+enabled = true
+
+[lockscreen_widgets]
+enabled = false
+schema_version = 2
+widget_order = [ "lockscreen-login-box@HDMI-A-1" ]
+
+    [lockscreen_widgets.grid]
+    cell_size = 16
+    major_interval = 4
+    visible = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-1"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 960.0
+    cy = 898.0
+    output = "HDMI-A-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-1".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_media_controls = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
+[plugin_settings."noctalia/wallhaven"]
+download_dir = "~/Pictures"
+
+[plugins]
+enabled = [ "noctalia/wallhaven", "yuuto/arch-updater", "thaer99ob/default-apps", "rylos/syncthing", "cleboost/zed-provider" ]
+
+[shell]
+date_format = "%F"
+font_family = "JetBrainsMono Nerd Font"
+show_location = false
+time_format = "{:%H:%M}"
+
+    [shell.panel]
+    launcher_position = "bottom_center"
+
+[theme]
+custom_palette = "Melancholy"
+mode = "dark"
+source = "custom"
+
+[wallpaper]
+enabled = true
+
+    [wallpaper.default]
+    path = "~/.config/noctalia/wallpapers/wallhaven-gjlg2q.png"
+
+    [wallpaper.last]
+    path = "~/.config/noctalia/wallpapers/wallhaven-gjlg2q.png"
+
+    [wallpaper.monitors.HDMI-A-1]
+    path = "~/.config/noctalia/wallpapers/wallhaven-gjlg2q.png"
 
 [weather]
-enabled         = true
+effects = false
+enabled = true
 refresh_minutes = 30
-unit            = "celsius"
-effects         = false
-
-# Keep awww as the wallpaper daemon; Noctalia should not draw its own.
-[wallpaper]
-enabled = false
-
-# Keep swaylock as the lock screen.
-[lockscreen]
-enabled = false
-
-# ---------------------------------------------------------------------------
-# Bar
-# ---------------------------------------------------------------------------
-
-[bar.main]
-layer              = "top"
-position           = "top"
-thickness          = 34
-background_opacity = 1.0
-compositor_blur    = false
-border             = "#2c323c"
-border_width       = 2
-radius             = 0
-concave_edge_corners = false
-margin_ends        = 0
-margin_edge        = 0
-padding            = 8
-widget_spacing     = 4
-scale              = 1.0
-font_scale         = 1.0
-font_weight        = 600
-font_family        = "JetBrainsMono Nerd Font"
-shadow             = false
-auto_hide          = false
-reserve_space      = true
-capsule            = false
-hover_highlight    = true
-show_tooltip       = true
-
-start  = ["launcher", "workspaces", "active_window"]
-center = ["media", "clock", "weather"]
-end    = ["keyboard_layout", "cpu", "memory", "disk", "network", "net_rx", "volume", "battery", "tray", "power"]
-
-# -- Left -------------------------------------------------------------------
-
-# Arch glyph opens Noctalia's built-in launcher.
-[widget.launcher]
-type            = "custom_button"
-custom_label    = "󰣇"
-show_glyph      = false
-tooltip         = "Launcher"
-color           = "#7a8ca3"
-capsule         = true
-capsule_fill    = "#2c323c"
-capsule_radius  = 8
-
-[widget.launcher.actions]
-left = "exec noctalia msg panel-toggle launcher"
-
-# Niri workspace names are "1-main".."4-sys"; show the leading number.
-[widget.workspaces]
-type            = "workspaces"
-style           = "minimal"
-show_labels     = true
-label_source    = "id"
-max_label_chars = 1
-focused_color   = "#7a8ca3"
-occupied_color  = "#aab1be"
-empty_color     = "#4b5263"
-urgent_color    = "#b07b7b"
-capsule         = true
-capsule_fill    = "#2c323c"
-capsule_radius  = 8
+unit = "celsius"
 
 [widget.active_window]
-type       = "active_window"
-display    = "text_only"
-max_length = 50
-color      = "#aab1be"
+color = "#aab1be"
+display = "text_only"
+max_length = 250
+type = "active_window"
 
-# -- Center -----------------------------------------------------------------
-
-# Replaces waybar's custom/reer module with the native MPRIS media widget.
-[widget.media]
-type              = "media"
-hide_when_no_media = true
-hide_album_art    = true
-title_scroll      = "on_hover"
-max_length        = 220
-color             = "#889ca6"
-
-[widget.clock]
-type           = "clock"
-format         = "󰃰 {:%H:%M  %F}"
-tooltip_format = "%A, %d %B %Y"
-color          = "#7a8ca3"
-
-[widget.weather]
-type             = "weather"
-show_condition   = false
-show_temperature = true
-color            = "#889ca6"
-
-# -- Right ------------------------------------------------------------------
-
-[widget.keyboard_layout]
-type         = "keyboard_layout"
-show_glyph   = false
-custom_label = "󰌌"
-show_label   = true
-display      = "short"
-color        = "#9e8ba3"
-
-[widget.cpu]
-type             = "sysmon"
-stat             = "cpu_usage"
-visualization    = "none"
-show_glyph       = false
-custom_label     = "󰻠"
-color            = "#7a8ca3"
-label_min_width  = 38
-
-[widget.memory]
-type             = "sysmon"
-stat             = "ram_pct"
-visualization    = "none"
-show_glyph       = false
-custom_label     = "󰍛"
-color            = "#889ca6"
-label_min_width  = 38
-
-[widget.disk]
-type             = "sysmon"
-stat             = "disk_used"
-path             = "/"
-visualization    = "none"
-show_glyph       = false
-custom_label     = "󰋊"
-color            = "#bfb48f"
-label_min_width  = 56
-
-[widget.network]
-type       = "network"
-show_label = false
-color      = "#8da18d"
-
-# waybar showed the download rate next to the connection icon.
-[widget.net_rx]
-type                         = "sysmon"
-stat                         = "net_rx"
-network_speed_compact        = true
-network_speed_decimal_places = 1
-visualization                = "none"
-show_glyph                   = false
-custom_label                 = "󰇚"
-color                        = "#8da18d"
-label_min_width              = 64
-
-[widget.volume]
-type         = "volume"
-show_glyph   = false
-custom_label = "󰕾"
-show_label   = true
-color        = "#9e8ba3"
+[widget.bar]
+type = "rylos/syncthing:bar"
 
 [widget.battery]
-type          = "battery"
-display_mode  = "glyph"
-show_label    = true
+display_mode = "glyph"
 label_content = "percent"
+show_label = true
+type = "battery"
+
+[widget.clock]
+color = "#7a8ca3"
+format = "󰃰 {:%H:%M  %F}"
+tooltip_format = "%A, %d %B %Y"
+type = "clock"
+
+[widget.cpu]
+color = "#7a8ca3"
+custom_label = "󰻠"
+label_min_width = 38
+show_glyph = false
+stat = "cpu_usage"
+type = "sysmon"
+visualization = "none"
+
+[widget.current]
+type = "thaer99ob/default-apps:current"
+
+[widget.disk]
+color = "#bfb48f"
+custom_label = "󰋊"
+label_min_width = 56
+path = "/"
+show_glyph = false
+stat = "disk_used"
+type = "sysmon"
+visualization = "none"
+
+[widget.keyboard_layout]
+color = "#9e8ba3"
+custom_label = "󰌌"
+display = "short"
+show_glyph = false
+show_label = true
+type = "keyboard_layout"
+
+[widget.launcher]
+capsule = true
+capsule_fill = "#2c323c"
+capsule_radius = 8
+color = "#7a8ca3"
+custom_label = "󰣇"
+show_glyph = false
+tooltip = "Launcher"
+type = "custom_button"
+
+    [widget.launcher.actions]
+    left = "exec noctalia msg panel-toggle launcher"
+
+[widget.media]
+color = "#889ca6"
+hide_album_art = true
+hide_when_no_media = true
+max_length = 220
+title_scroll = "on_hover"
+type = "media"
+
+[widget.memory]
+color = "#889ca6"
+custom_label = "󰍛"
+label_min_width = 38
+show_glyph = false
+stat = "ram_pct"
+type = "sysmon"
+visualization = "none"
+
+[widget.net_rx]
+color = "#8da18d"
+custom_label = "󰇚"
+label_min_width = 64
+network_speed_compact = true
+network_speed_decimal_places = 1
+show_glyph = false
+stat = "net_rx"
+type = "sysmon"
+visualization = "none"
+
+[widget.network]
+color = "#8da18d"
+show_label = false
+type = "network"
+
+[widget.power]
+color = "#b07b7b"
+custom_label = ""
+show_glyph = false
+tooltip = "Power"
+type = "custom_button"
+
+    [widget.power.actions]
+    left = "exec noctalia msg panel-toggle session"
 
 [widget.tray]
 type = "tray"
 
-# Power glyph opens Noctalia's session menu.
-[widget.power]
-type         = "custom_button"
-custom_label = ""
-show_glyph   = false
-tooltip      = "Power"
-color        = "#b07b7b"
+[widget.volume]
+color = "#9e8ba3"
+custom_label = "󰕾"
+show_glyph = false
+show_label = true
+type = "volume"
 
-[widget.power.actions]
-left = "exec noctalia msg panel-toggle session"
+[widget.wallhaven]
+type = "noctalia/wallhaven:wallhaven"
+
+[widget.weather]
+color = "#889ca6"
+show_condition = false
+show_temperature = true
+type = "weather"
+
+[widget.widget]
+type = "yuuto/arch-updater:widget"
+
+[widget.workspaces]
+capsule = true
+capsule_fill = "#2c323c"
+capsule_radius = 8
+empty_color = "#4b5263"
+focused_color = "#7a8ca3"
+label_source = "id"
+max_label_chars = 1
+occupied_color = "#aab1be"
+show_labels = true
+style = "minimal"
+type = "workspaces"
+urgent_color = "#b07b7b"
