@@ -196,7 +196,7 @@ if [ "$MIN_INSTALL" = false ]; then
     echo "Installing Desktop components (Niri)..."
     # Base GUI packages
     # luciole-git comes from the AUR, so installer.py installs it after first boot.
-    GUI_PACKAGES="niri xdg-desktop-portal-gnome polkit-gnome qt5-wayland qt6-wayland alacritty noctalia gvfs gvfs-smb ffmpegthumbnailer xdg-terminal-exec fuzzel swaybg greetd greetd-tuigreet nwg-look kvantum"
+    GUI_PACKAGES="niri xdg-desktop-portal-gnome polkit-gnome qt5-wayland qt6-wayland alacritty noctalia noctalia-greeter gvfs gvfs-smb ffmpegthumbnailer xdg-terminal-exec fuzzel swaybg greetd nwg-look kvantum"
     
     if [ "$HW_PROFILE" = "amd-nvidia" ]; then
         echo "Installing NVIDIA specific packages..."
@@ -221,16 +221,17 @@ if [ "$MIN_INSTALL" = false ]; then
     # Rebuild initramfs after module changes
     mkinitcpio -P
 
-    echo "Configuring greetd with tuigreet..."
+    echo "Configuring greetd with noctalia-greeter..."
     mkdir -p /etc/greetd
     cat <<EOT > /etc/greetd/config.toml
 [terminal]
 vt = 1
 
 [default_session]
-command = "tuigreet --time --remember --cmd niri-session"
+command = "/usr/bin/noctalia-greeter-session"
 user = "greeter"
 EOT
+    /usr/share/noctalia-greeter/setup_greeter_system.sh || true
     systemctl enable greetd
 fi
 
