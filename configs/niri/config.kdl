@@ -236,17 +236,17 @@ binds {
     Mod+Shift+Slash { show-hotkey-overlay; }
     // Mod+Return { spawn "alacritty" "-e" "sh" "-c" "tmux a || tmux"; }
     Mod+Return { spawn "alacritty"; }
-    Mod+P { spawn "fuzzel"; }
+    Mod+P { spawn-sh "noctalia msg panel-toggle launcher"; }
     Mod+E { spawn "luciole"; }
     Mod+S { spawn-sh "noctalia msg panel-toggle control-center"; }
     Mod+Shift+Comma { spawn-sh "noctalia msg settings-toggle"; }
     Mod+C { close-window; }
     Mod+Shift+E { quit; }
     Mod+Space repeat=false { spawn "/home/nimirus/Git/reji/target/release/reji" "switch"; }
-    Print { spawn "sh" "-c" "grim -g \"$(slurp)\" - | wl-copy"; }
+    Print { spawn-sh "noctalia msg screenshot-region --copy-to-clipboard"; }
     Shift+Print { spawn "~/.config/niri/scripts/ai-ocr.sh"; }
-    Mod+N { spawn "networkmanager_dmenu"; }
-    Mod+Tab { spawn "~/.config/niri/scripts/window_picker.sh"; }
+    Mod+N { spawn-sh "noctalia msg panel-toggle control-center"; }
+    Mod+Tab { spawn-sh "noctalia msg window-switcher"; }
 
     Mod+V { toggle-window-floating; }
     Mod+F { maximize-column; }
