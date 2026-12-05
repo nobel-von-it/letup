@@ -70,7 +70,7 @@ end    = ["keyboard_layout", "cpu", "memory", "disk", "network", "net_rx", "volu
 
 # -- Left -------------------------------------------------------------------
 
-# Same behaviour as waybar: Arch glyph, opens fuzzel, dark rounded capsule.
+# Arch glyph opens Noctalia's built-in launcher.
 [widget.launcher]
 type            = "custom_button"
 custom_label    = "󰣇"
@@ -82,7 +82,7 @@ capsule_fill    = "#2c323c"
 capsule_radius  = 8
 
 [widget.launcher.actions]
-left = "exec fuzzel"
+left = "exec noctalia msg panel-toggle launcher"
 
 # Niri workspace names are "1-main".."4-sys"; show the leading number.
 [widget.workspaces]
@@ -199,7 +199,7 @@ label_content = "percent"
 [widget.tray]
 type = "tray"
 
-# Same behaviour as waybar: power glyph opens the fuzzel power menu.
+# Power glyph opens Noctalia's session menu.
 [widget.power]
 type         = "custom_button"
 custom_label = ""
@@ -208,4 +208,4 @@ tooltip      = "Power"
 color        = "#b07b7b"
 
 [widget.power.actions]
-left = "exec ~/.config/niri/scripts/power-menu.sh"
+left = "exec noctalia msg panel-toggle session"
