@@ -32,7 +32,6 @@
             "xdg-desktop-portal",
             "mimeapps.list",
             "ironbar",
-            "fuzzel",
             "swaylock"
           ]
         },
