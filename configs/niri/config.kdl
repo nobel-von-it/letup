@@ -78,7 +78,8 @@ spawn-at-startup "kwalletd6"
 
  // spawn-at-startup "sh" "-c" "awww-daemon & sleep 0.5 && awww img /home/nimirus/Git/letup/wallpaper.jpg"
  spawn-at-startup "awww-daemon"
-spawn-at-startup "/home/nimirus/Git/reji/target/release/reji"
+// reji runs as systemd user service: systemctl --user enable --now reji.service
+// spawn-at-startup "/home/nimirus/Git/reji/target/release/reji"
 // spawn-at-startup "fcitx5" "-d"
 // spawn-at-startup "blueman-applet"
 // spawn-at-startup "lxqt-policykit-agent"
@@ -242,7 +243,7 @@ binds {
     Mod+Shift+Comma { spawn-sh "noctalia msg settings-toggle"; }
     Mod+C { close-window; }
     Mod+Shift+E { quit; }
-    Mod+Space repeat=false { spawn "/home/nimirus/Git/reji/target/release/reji" "switch"; }
+    Mod+Space repeat=false { spawn "reji" "switch"; }
     Print { spawn-sh "noctalia msg screenshot-region --copy-to-clipboard"; }
     Shift+Print { spawn "~/.config/niri/scripts/ai-ocr.sh"; }
     Mod+N { spawn-sh "noctalia msg panel-toggle control-center"; }
