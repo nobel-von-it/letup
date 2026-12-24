@@ -1,0 +1,15 @@
+dest = "/mnt/vault/vault-snapshots"
+usb_uuid = "aa3f14c9-f443-47d4-8c52-5c09f9b56a10"
+
+[targets.vault]
+path = "/home/nimirus/.vault"
+syncthing_folder_id = "ryvt3-xcatm"
+ignore = [".stfolder", ".last_backup", "*.tmp"]
+
+[targets.ssh]
+path = "/home/nimirus/.ssh"
+ignore = ["agent", "*.sock", "known_hosts.old"]
+
+[targets.gnupg]
+path = "/home/nimirus/.gnupg"
+ignore = ["S.*", "*.lock", "random_seed", "*~"]
