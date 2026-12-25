@@ -48,8 +48,9 @@ function unlock_vault
         end
     end
 
-    # Check last backup time to notify user if older than 7 days
-    if status is-interactive
+    # Напоминания о бэкапе отключены по умолчанию.
+    # Чтобы вернуть: set -gx VAULT_BACKUP_REMINDER 1
+    if status is-interactive; and set -q VAULT_BACKUP_REMINDER
         if test -f ~/.vault/.last_backup
             set -l last_backup_time (cat ~/.vault/.last_backup | cut -d'.' -f1)
             set -l current_time (date +%s)
@@ -60,9 +61,10 @@ function unlock_vault
                 echo (set_color yellow) "⚠️  Внимание: Резервная копия хранилища не обновлялась уже $days дн.!" (set_color normal)
                 echo (set_color -o cyan) "💡 Запустите 'vault-manager sync' для синхронизации бэкапа." (set_color normal)
             end
-        else if test -d ~/.ssh; or test -d ~/.gnupg
-            echo (set_color yellow) "⚠️  Внимание: Резервная копия хранилища никогда не создавалась!" (set_color normal)
-            echo (set_color -o cyan) "💡 Запустите 'vault-manager sync' для резервного копирования." (set_color normal)
+        # Напоминание «копия никогда не создавалась» отключено:
+        # else if test -d ~/.ssh; or test -d ~/.gnupg
+        #     echo (set_color yellow) "⚠️  Внимание: Резервная копия хранилища никогда не создавалась!" (set_color normal)
+        #     echo (set_color -o cyan) "💡 Запустите 'vault-manager sync' для резервного копирования." (set_color normal)
         end
     end
 end
