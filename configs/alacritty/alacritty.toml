@@ -3,9 +3,12 @@ TERM = "xterm-256color"
 
 [terminal.shell]
 program = "/usr/bin/fish"
-args = ["-l", "-c", "tmux a || tmux"]
+# Запускаем herdr вместо tmux: он подключается к живой сессии и восстанавливает
+# прошлые воркспейсы/вкладки из ~/.config/herdr/session.json
+args = ["-l", "-c", "herdr"]
 
 [window]
+dimensions = { columns = 188, lines = 45 }  # как было окно tmux
 padding = { x = 10, y = 10 }
 dynamic_title = true
 opacity = 1
