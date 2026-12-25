@@ -123,16 +123,29 @@ fish_add_path "$JAVA_HOME/bin"
 # =============================================================================
 # 6. ЛИЧНЫЕ ИНСТРУМЕНТЫ И ПУТИ
 # =============================================================================
-set -gx LETUP "$HOME/Downloads/Git/letup"
-set -gx VID "$HOME/Videos/OBS/"
+set -gx LETUP "$HOME/Git/letup"
 set -gx STEAM_GAMES "$HOME/.local/share/Steam/steamapps/compatdata"
 set -gx SYNCTHING_ADDR "127.0.0.1:8384"
-
-# MagnumOpus
-set -gx MO_BASE_PATH "$HOME/Documents/MagnumOpus"
-set -gx MO_SCRIPTS "$LETUP/mo-scripts"
-set -gx MO_EDITOR nvim
 
 
 # Added by Antigravity CLI installer
 set -gx PATH "/home/nimirus/.local/bin" $PATH
+
+# zoxide: команда `z` для быстрых переходов по истории директорий
+if command -q zoxide
+    zoxide init fish | source
+end
+
+# Аббревиатуры для быстрых Rust-замен (раскрываются только в позиции команды)
+if status is-interactive
+    abbr -a grep rg
+    abbr -a egrep 'rg -E'
+    abbr -a fgrep 'rg -F'
+    abbr -a find fd
+    abbr -a cloc rok
+    abbr -a ls eza
+    abbr -a ll 'eza -l'
+    abbr -a la 'eza -la'
+    abbr -a lt 'eza --tree'
+    abbr -a du dust
+end
