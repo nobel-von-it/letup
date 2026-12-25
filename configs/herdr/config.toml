@@ -1,0 +1,95 @@
+# Herdr config — перенесено с ~/.config/tmux/tmux.conf и alacritty.toml
+
+onboarding = false
+
+[terminal]
+default_shell = "/usr/bin/fish"   # set-option -g default-shell /bin/fish
+shell_mode = "login"              # раньше Alacritty запускал fish -l
+new_cwd = "follow"                # split-window -c "#{pane_current_path}"
+
+[keys]
+prefix = "ctrl+f"                 # unbind C-b; set -g prefix C-f
+last_pane = "prefix+ctrl+l"       # аналог bind-key C-f last-window (двойной префикс в herdr зарезервирован)
+switch_workspace = "prefix+shift+1..9"  # 1..9 воркспейсов вместо base-index 1
+copy_mode = "prefix+["            # copy-mode по умолчанию в vi-стиле (mode-keys vi)
+# Пропорция сплитов: в tmux было -l 30% (новый пейн 30%, старый 70%).
+# Встроенные split_vertical/split_horizontal всегда 50/50, поэтому
+# перехватываем те же клавиши кастомными командами через HERDR_BIN_PATH.
+# Сначала отключаем встроенные бинды, чтобы не было конфликта.
+split_vertical = "prefix+alt+v"       # запасной встроенный 50/50
+split_horizontal = "prefix+alt+minus" # запасной встроенный 50/50
+
+# Как в tmux: bind -n C-h/C-j/C-k/C-l select-pane -L/-D/-U/-R
+focus_pane_left = "ctrl+h"
+focus_pane_down = "ctrl+j"
+focus_pane_up = "ctrl+k"
+focus_pane_right = "ctrl+l"
+
+[[keys.command]]
+key = "prefix+v"
+type = "shell"
+command = "\"$HERDR_BIN_PATH\" pane split \"$HERDR_ACTIVE_PANE_ID\" --direction right --ratio 0.7"
+description = "split right (70/30, as in tmux)"
+
+[[keys.command]]
+key = "prefix+backslash"
+type = "shell"
+command = "\"$HERDR_BIN_PATH\" pane split \"$HERDR_ACTIVE_PANE_ID\" --direction right --ratio 0.7"
+description = "split right (70/30, tmux prefix+\\)"
+
+[[keys.command]]
+key = "prefix+minus"
+type = "shell"
+command = "\"$HERDR_BIN_PATH\" pane split \"$HERDR_ACTIVE_PANE_ID\" --direction down --ratio 0.7"
+description = "split down (70/30, tmux prefix+-)"
+
+[theme.custom]
+# Палитра из ~/.config/alacritty/alacritty.toml
+panel_bg = "#1a1c23"
+sidebar_bg = "#1f2329"
+active_row_bg = "#2c323c"
+selection_bg = "#3e4452"
+text = "#aab1be"
+subtext0 = "#889ca6"
+accent = "#8ca3bd"
+surface0 = "#2c323c"
+surface1 = "#4b5263"
+blue = "#7a8ca3"
+green = "#8da18d"
+yellow = "#bfb48f"
+red = "#b07b7b"
+mauve = "#9e8ba3"
+teal = "#889ca6"
+
+[ui]
+mouse_capture = true              # set -g mouse on
+copy_on_select = true             # set -s set-clipboard on + tmux-yank
+mouse_scroll_lines = 3            # alacritty: scrolling.multiplier = 3
+
+# Минимальный «хром»: забираем все колонки/строки под терминалы, как в tmux
+pane_borders = "auto"             # 1-символьная граница между сплитами
+pane_outer_borders = false        # без внешней рамки
+pane_gaps = false                 # без дополнительного отступа (было 2 символа)
+pane_scrollbars = false           # без колонки скроллбара у каждого пейна
+sidebar_start_collapsed = true    # сайдбар скрыт при старте (включается prefix+b)
+sidebar_collapsed_mode = "hidden" # 0 колонок вместо узкой полосы
+hide_tab_bar_when_single_tab = true
+
+window_title = "{hostname}: {workspace}"
+tab_bar_right = [
+  { type = "hostname" },
+  { type = "datetime", format = "%a %l:%M" },
+]
+tab_bar_right_separator = " · "
+toast.delivery = "herdr"          # уведомления о blocked/done агентах
+
+[session]
+resume_agents_on_restore = true   # восстанавливать сессии opencode после рестарта
+
+[advanced]
+scrollback_limit_bytes = 10000000 # alacritty: scrolling.history = 10000
+
+# Раскомментируйте, если хотите восстанавливать не только layout, но и текст экрана
+# после полного рестарта сервера (пишется в session-history.json, там могут быть секреты):
+# [experimental]
+# pane_history = true
