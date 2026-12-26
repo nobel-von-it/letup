@@ -243,7 +243,6 @@ binds {
     Mod+Shift+E { quit; }
     Mod+Space repeat=false { spawn "reji" "switch"; }
     Print { spawn-sh "noctalia msg screenshot-region --copy-to-clipboard"; }
-    Shift+Print { spawn "~/.config/niri/scripts/ai-ocr.sh"; }
     Mod+N { spawn-sh "noctalia msg panel-toggle control-center"; }
     Mod+Tab { spawn-sh "noctalia msg window-switcher"; }
 
