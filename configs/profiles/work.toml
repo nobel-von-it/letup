@@ -1,4 +1,7 @@
-# Рабочий профиль: dev-инструменты и приложения поверх desktop.
+# Рабочий профиль: проектные dev-инструменты и приложения поверх desktop.
+# Сюда интегрированы проектная часть .deps/dev.mix.txt,
+# .deps/virt-docker.pacman.txt и .deps/ai-ocr.pacman.txt (кроме базовых GUI-пакетов,
+# которые уже лежат в desktop/terminal).
 extends = ["desktop"]
 
 recipes = [
@@ -7,4 +10,13 @@ recipes = [
   "clang",
   "cargo",
   "obsidian",
+]
+
+packages = [
+  # --- dev/CLI из dev.mix.txt, не вошедшие в terminal ---
+  "lazygit",         # TUI для Git
+  "yay",             # AUR-помощник; обычно ставится отдельно (setup-yay.py), не pacman
+  "godot",           # игровой движок Godot
+  "ruff",            # линтер и форматтер Python
+  "typst",           # компилятор вёрстки Typst
 ]

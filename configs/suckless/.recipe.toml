@@ -1,0 +1,33 @@
+# Suckless-стек (dwm/dmenu/st/slock/slstatus), перенесённый из scripts/suckless-install.py.
+# Сборка идёт через git-пакеты cfgr: версии зафиксированы тегами, патчи применяются в build.
+[deps]
+packages = [
+  # --- зависимости сборки и X11 ---
+  "base-devel",    # make, gcc и базовая среда сборки
+  "pkgconf",       # pkg-config для поиска X11-библиотек
+  "libx11",        # клиентская библиотека X11
+  "libxft",        # шрифты Xft для dwm/st/dmenu
+  "libxinerama",   # многомониторность в dwm
+  "libxrandr",     # работа с RandR в dwm
+  "libxext",       # расширения X11 для slock
+  "xorgproto",     # заголовки протокола X11
+  "curl",          # загрузка патчей suckless
+  "patch",         # применение патчей
+  "wmctrl",        # управление X11-окнами (используется dmenu switch)
+
+  # --- suckless-инструменты из исходников ---
+  { name = "dwm", git = "https://git.suckless.org/dwm", bin = "dwm", build = "git checkout -f 6.6 && git clean -fdx && (curl -fsSL https://dwm.suckless.org/patches/ewmhtags/dwm-ewmhtags-6.2.diff -o ewmhtags.diff || true) && (patch -p1 -N < ewmhtags.diff || true) && (curl -fsSL https://dwm.suckless.org/patches/focusonnetactive/dwm-focusonnetactive-6.2.diff -o focusonnetactive.diff || true) && (patch -p1 -N < focusonnetactive.diff || true) && cp $HOME/Git/letup/configs/suckless/dwm-config.def.h config.def.h && rm -f config.h && sed -i 's/Xutf8TextListToTextProperty(dpy, tags,/Xutf8TextListToTextProperty(dpy, (char **)tags,/' dwm.c && make && sudo make install" },
+  { name = "dmenu", git = "https://git.suckless.org/dmenu", bin = "dmenu", build = "git checkout -f 5.4 && git clean -fdx && cp $HOME/Git/letup/configs/suckless/dmenu-config.def.h config.def.h && rm -f config.h && make && sudo make install" },
+  { name = "st", git = "https://git.suckless.org/st", bin = "st", build = "git checkout -f 0.9.3 && git clean -fdx && (curl -fsSL https://st.suckless.org/patches/anysize/st-anysize-0.8.4.diff -o anysize.diff || true) && (patch -p1 -N < anysize.diff || true) && (curl -fsSL https://st.suckless.org/patches/clipboard/st-clipboard-0.8.3.diff -o clipboard.diff || true) && (patch -p1 -N < clipboard.diff || true) && cp $HOME/Git/letup/configs/suckless/st-config.def.h config.def.h && rm -f config.h && make && sudo make install" },
+  { name = "slock", git = "https://git.suckless.org/slock", bin = "slock", build = "git checkout -f 1.6 && git clean -fdx && cp $HOME/Git/letup/configs/suckless/slock-config.def.h config.def.h && rm -f config.h && make && sudo make install" },
+  { name = "slstatus", git = "https://git.suckless.org/slstatus", bin = "slstatus", build = "git checkout -f 1.1 && git clean -fdx && cp $HOME/Git/letup/configs/suckless/slstatus-config.def.h config.def.h && rm -f config.h && make && sudo make install" },
+]
+
+[[prehook]]
+action = "ensure_dir"
+path = "$HOME/.local/bin"
+
+[links]
+".xinitrc" = "$HOME/.xinitrc"
+"bin/switch" = "$HOME/.local/bin/switch"
+"bin/dmenu_websearch" = "$HOME/.local/bin/dmenu_websearch"

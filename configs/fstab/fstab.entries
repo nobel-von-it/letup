@@ -1,0 +1,9 @@
+# Дополнительные диски, которые cfgr добавляет/обновляет в /etc/fstab.
+# Корневые разделы и /boot генерирует установщик системы (genfstab).
+# Формат: <file system> <dir> <type> <options> <dump> <pass>
+
+# /mnt/hdd — внешний NTFS-диск 465 ГБ
+UUID=1A54F8C854F8A821  /mnt/hdd  ntfs3  rw,uid=1000,gid=1000,dmask=022,fmask=133,iocharset=utf8,nofail  0  0
+
+# /mnt/colorful — SSD 238 ГБ (ColorfulSSD), ext4
+UUID=c55e8a9a-7bf5-404a-adeb-991a5e5f3baa  /mnt/colorful  ext4  defaults,noatime,nofail,x-systemd.device-timeout=5s  0  2

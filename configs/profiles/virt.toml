@@ -1,0 +1,16 @@
+packages = [
+  # --- виртуализация и контейнеры (virt-docker.pacman.txt) ---
+  { name = "docker", setup = [
+    "sudo groupadd -f docker",
+    'sudo usermod -aG docker "$(id -un)"',
+    "sudo systemctl enable --now docker.service",
+    "sudo systemctl enable --now containerd.service",
+  ] }, # движок контейнеров; setup: группа docker и включение docker/containerd
+  "docker-compose", # Compose для многоконтейнерных приложений
+  "libvirt",       # API/демон виртуализации (QEMU/KVM)
+  "qemu-base",     # QEMU без лишних гуёв, для libvirt
+  "virt-manager",  # GUI-менеджер виртуальных машин
+  "virt-viewer",   # просмотр консоли VM
+  "spice-vdagent", # буфер обмена/ресайз окна для VM с SPICE
+  "edk2-ovmf",     # UEFI-прошивка для VM
+]

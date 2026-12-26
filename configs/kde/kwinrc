@@ -1,0 +1,12 @@
+[Desktops]
+Number=3
+Rows=1
+
+[Effect-overview]
+FilterWindows=false
+
+[MouseBindings]
+CommandAllWheel=Nothing
+
+[Plugins]
+slideEnabled=false

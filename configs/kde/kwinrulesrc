@@ -1,0 +1,12 @@
+[General]
+rules=pip_always_on_top
+
+[pip_always_on_top]
+Description=Browser PiP Always on Top
+above=true
+aboverule=2
+title=.*(Picture-in-Picture|Picture in picture|Картинка в картинке).*
+titlematch=3
+types=1
+wmclass=firefox
+wmclassmatch=1

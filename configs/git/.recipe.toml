@@ -1,0 +1,15 @@
+# Декларативный git-конфиг. Конкретный GPG-ключ в репозиторий не попадает:
+# posthook находит его в локальной связке и пишет в ~/.gitconfig.local.
+[deps]
+packages = [
+  "git",   # Git
+  "gnupg", # GPG для подписи коммитов
+]
+
+[links]
+"gitconfig" = "$HOME/.gitconfig"
+"obsidian.gitconfig" = "$HOME/.config/git/obsidian.gitconfig"
+
+[[posthook]]
+action = "shell"
+cmd = "key=$(gpg --list-secret-keys --keyid-format=LONG 2>/dev/null | awk '/^sec/{split($0,a,\"/\"); split(a[2],b,\" \"); print b[1]; exit}'); if [ -z \"$key\" ]; then echo 'gpg: secret key not found (vault mounted and unlocked?)' >&2; exit 1; fi; git config --file \"$HOME/.gitconfig.local\" user.signingkey \"$key\""

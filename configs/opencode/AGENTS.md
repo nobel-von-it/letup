@@ -15,3 +15,16 @@ requires GNU/POSIX syntax):
 
 Use plain POSIX tools when writing portable scripts or when exact GNU flags
 are required.
+
+# Version control with Jujutsu
+
+Always use Jujutsu (`jj`) instead of `git` for version control operations in
+Git repositories, including status, diff, log, commits, and history changes.
+
+- Prefer `jj status`, `jj diff`, `jj log`, `jj show`, `jj new`, `jj describe`,
+  `jj squash`, `jj edit`, `jj rebase`, `jj bookmark`, and `jj git push`.
+- Do not use `git commit`, `git rebase`, `git reset`, `git checkout`, or other
+  mutating `git` commands; they bypass Jujutsu's working-copy model and can
+  desynchronize the repository state.
+- Use `git` only when explicitly requested or when a task requires low-level
+  Git operations that `jj` does not provide.
