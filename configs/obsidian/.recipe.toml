@@ -1,0 +1,10 @@
+[links]
+"obsidian.conf" = "$XDG_CONFIG_HOME/obsidian/obsidian.conf"
+"snippets" = "$MO_BASE_PATH/.obsidian/snippets"
+
+[deps]
+packages = ["obsidian"]
+
+[[prehook]]
+action = "ensure_dir"
+path = "$XDG_CONFIG_HOME/obsidian"

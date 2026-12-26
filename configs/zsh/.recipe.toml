@@ -1,0 +1,5 @@
+[links]
+".zshrc" = "$HOME/.zshrc"
+
+[deps]
+packages = ["zsh"]
