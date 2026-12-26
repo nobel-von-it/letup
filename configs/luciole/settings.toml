@@ -1,4 +1,24 @@
 schema_version = 1
 
 [browser]
+accessed_column_width = 156
+chooser_directories_first = true
+chooser_hidden_last = false
+chooser_sort_by = "modified"
+chooser_sort_descending = false
+created_column_width = 156
+directories_first = true
+group_by = "none"
+group_column_width = 128
+hidden_last = false
+items_column_width = 96
+location_column_width = 260
+modified_column_width = 156
+name_column_width = 306
+owner_column_width = 128
+permissions_column_width = 112
 show_preview = false
+size_column_width = 118
+sort_by = "modified"
+sort_descending = true
+type_column_width = 152
