@@ -1,0 +1,52 @@
+name: Linting
+
+on:
+  pull_request:
+  push:
+    branches:
+      - "master"
+
+jobs:
+  code_quality:
+    name: Code Quality
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: Swatinem/rust-cache@v2
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: selene,typos-cli
+      - uses: JohnnyMorganz/stylua-action@v5
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          version: latest
+          args: false
+      - name: Run linters
+        run: make lint
+
+  ruby_lint:
+    name: Rubocop
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: ruby/setup-ruby@v1
+        with:
+          bundler-cache: true
+      - run: bundle exec rubocop
+
+  lua_types:
+    name: lua-typecheck
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: Homebrew/actions/setup-homebrew@1f8e202ffddf94def7f42f6fa3a482e821489f9c
+      - run: brew install lua-language-server
+      - uses: luarocks/gh-actions-lua@v10
+        with:
+          luaVersion: luajit
+      - uses: luarocks/gh-actions-luarocks@v5
+        with:
+          luaRocksVersion: "3.12.1"
+      - run: |
+         luarocks install llscheck
+         llscheck lua/
