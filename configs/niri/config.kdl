@@ -78,6 +78,8 @@ spawn-at-startup "kwalletd6"
 
  // spawn-at-startup "sh" "-c" "awww-daemon & sleep 0.5 && awww img /home/nimirus/Git/letup/wallpaper.jpg"
  spawn-at-startup "awww-daemon"
+// reji runs as systemd user service: systemctl --user enable --now reji.service
+// spawn-at-startup "/home/nimirus/Git/reji/target/release/reji"
 // spawn-at-startup "fcitx5" "-d"
 // spawn-at-startup "blueman-applet"
 // spawn-at-startup "lxqt-policykit-agent"
