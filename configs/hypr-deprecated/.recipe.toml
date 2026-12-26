@@ -1,0 +1,26 @@
+# cfgr recipe template for `hypr`
+# An empty recipe links this whole directory to `target` below.
+target = "$XDG_CONFIG_HOME/hypr"
+
+# Uncomment and adapt the sections you need:
+
+# [links]
+# "config.toml" = "$XDG_CONFIG_HOME/hypr/config.toml"
+# "theme.css" = { dst = "$XDG_CONFIG_HOME/hypr/theme.css", mode = "copy" }
+
+# [deps]
+packages = ["hyprland", "hypridle", "hyprpaper"]
+# # Alternative package specs also work in `packages = [...]`:
+# #   { name = "herdr", cargo = "https://github.com/example/herdr" }
+# #   { name = "mytool", git = "https://github.com/example/mytool", build = "make", bin = "mytool" }
+# #   { name = "rustup", setup = ["rustup default stable"] }
+# recipes = ["fish"]
+# files = ["$XDG_CONFIG_HOME/hypr/config.toml"]
+
+# [[prehook]]
+# action = "ensure_dir"
+# path = "$XDG_CONFIG_HOME/hypr"
+
+# [[posthook]]
+# action = "shell"
+# cmd = "echo 'hypr applied'"
