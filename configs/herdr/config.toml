@@ -93,3 +93,7 @@ scrollback_limit_bytes = 10000000 # alacritty: scrolling.history = 10000
 # после полного рестарта сервера (пишется в session-history.json, там могут быть секреты):
 # [experimental]
 # pane_history = true
+
+[theme]
+name = "terminal"
+auto_switch = false
