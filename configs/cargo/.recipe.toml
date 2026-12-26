@@ -1,2 +1,10 @@
 [links]
 "config.toml" = "$HOME/.cargo/config.toml"
+
+[deps]
+packages = [
+  { name = "rustup", setup = [
+    "rustup default stable",
+    "rustup component add clippy rust-analyzer"
+  ]} # -> valid cargo
+]

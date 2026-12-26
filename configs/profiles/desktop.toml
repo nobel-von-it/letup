@@ -13,18 +13,42 @@ recipes = [
 ]
 
 packages = [
-  # Wayland/desktop helpers, которые нужны niri-конфигу и скриптам
-  "awww",
-  "xwayland-satellite",
-  "polkit-gnome",
-  "xdg-terminal-exec",
-  "wl-clipboard",
-  "grim",
-  "slurp",
-  "playerctl",
-  "gnome-keyring",
-  "gvfs-smb",
-  "ffmpegthumbnailer",
-  "brightnessctl",
-  "swayidle",
+  # --- Wayland/desktop helpers, нужные niri-конфигу и скриптам ---
+  "awww",                  # демон обоев (замена swww из старого niri.mix)
+  "xwayland-satellite",    # запуск X11-приложений (Steam, старые игры) в niri
+  "polkit-gnome",          # агент polkit для запроса прав из GUI
+  "xdg-terminal-exec",     # единый запуск терминала из xdg-приложений
+  "wl-clipboard",          # wl-copy/wl-paste для буфера обмена Wayland
+  "libnotify",             # notify-send и системные уведомления (нужен скриптам)
+  "playerctl",             # управление медиаплеерами (пауза при блокировке и т.п.)
+  "gnome-keyring",         # хранение паролей/ключей и разблокировка в GUI
+  "gvfs",                  # виртуальная ФС GNOME (trash, smb, mtp и т.п.)
+  "gvfs-smb",              # поддержка SMB-шаров через GVFS
+  "gvfs-mtp",
+  "ffmpegthumbnailer",     # превью видео в файловых менеджерах
+
+  # --- звук, медиа и графика (media-audio.pacman.txt) ---
+  "pipewire",             # звуковой сервер/медиа-бэкенд
+  "pipewire-pulse",       # PulseAudio-совместимый слой поверх PipeWire
+  "pipewire-alsa",        # ALSA-совместимый слой PipeWire
+  "pipewire-jack",        # JACK-совместимый слой для аудио-приложений
+  "wireplumber",          # менеджер сессий PipeWire
+  "pavucontrol",          # GUI-микшер громкости
+  "mpv",                  # медиаплеер
+  "obs-studio",           # запись экрана и стриминг
+  "audacity",             # аудиоредактор
+
+  "syncthing",              # синхронизация файлов между устройствами
+
+  # --- общие приложения (apps.mix.txt) ---
+  "firefox",            # браузер
+  "telegram-desktop",   # мессенджер Telegram
+  "discord",            # голосовой/текстовый чат Discord
+  "qbittorrent",        # BitTorrent-клиент
+  "libreoffice-fresh",  # офисный пакет
+  "wine",               # запуск Windows-приложений
+  "wine-mono",          # .NET-рантайм для Wine
+  "winetricks",         # скрипт-помощник настройки Wine
+
+  { name = "reji", cargo = "https://github.com/nobel-von-it/reji" }
 ]

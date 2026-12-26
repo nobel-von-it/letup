@@ -1,0 +1,12 @@
+# Опциональный X11/suckless профиль (dwm + dmenu/st/slock/slstatus).
+# Оставлен как orphan-профиль: текущая система на Wayland/niri, но вернуться можно.
+recipes = ["suckless"]
+
+packages = [
+  "xorg-server",    # X11-сервер для dwm/st
+  "xorg-xinit",     # startx и обработка ~/.xinitrc
+  "xorg-xinput",    # настройка тачпада в .xinitrc
+  "xorg-setxkbmap", # раскладка us,ru в .xinitrc
+  "xorg-xrandr",    # управление выходами/разрешениями X11
+  "ttf-jetbrains-mono-nerd", # шрифт из конфигов dwm/st/dmenu
+]

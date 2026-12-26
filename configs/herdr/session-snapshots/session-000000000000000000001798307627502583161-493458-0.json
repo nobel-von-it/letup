@@ -1,0 +1,578 @@
+{
+  "version": 3,
+  "workspaces": [
+    {
+      "id": "w1",
+      "custom_name": null,
+      "identity_cwd": "/home/nimirus/Git/letup",
+      "public_pane_numbers": {
+        "32": 6,
+        "1": 1,
+        "2": 2,
+        "24": 4
+      },
+      "next_public_pane_number": 7,
+      "public_tab_numbers": [
+        1,
+        2
+      ],
+      "next_public_tab_number": 3,
+      "tabs": [
+        {
+          "custom_name": "agent",
+          "layout": {
+            "Split": {
+              "direction": "Horizontal",
+              "ratio": 0.7,
+              "first": {
+                "Pane": 1
+              },
+              "second": {
+                "Pane": 24
+              }
+            }
+          },
+          "panes": {
+            "1": {
+              "cwd": "/home/nimirus/Git/letup",
+              "agent_session": {
+                "source": "herdr:opencode",
+                "agent": "opencode",
+                "kind": "id",
+                "value": "ses_d4fbb5996ffeJ64xN2wKqJL1MI"
+              }
+            },
+            "24": {
+              "cwd": "/home/nimirus/Git/letup/configs"
+            }
+          },
+          "zoomed": false,
+          "focused": 1,
+          "root_pane": 1
+        },
+        {
+          "custom_name": "code",
+          "layout": {
+            "Split": {
+              "direction": "Horizontal",
+              "ratio": 0.7,
+              "first": {
+                "Pane": 2
+              },
+              "second": {
+                "Pane": 32
+              }
+            }
+          },
+          "panes": {
+            "2": {
+              "cwd": "/home/nimirus/Git/letup/configs/vltr"
+            },
+            "32": {
+              "cwd": "/home/nimirus/Git/letup/configs/fish"
+            }
+          },
+          "zoomed": false,
+          "focused": 2,
+          "root_pane": 2
+        }
+      ],
+      "active_tab": 0
+    },
+    {
+      "id": "w3",
+      "custom_name": "reji",
+      "identity_cwd": "/home/nimirus/Git/reji",
+      "public_pane_numbers": {
+        "6": 1,
+        "8": 3,
+        "7": 2
+      },
+      "next_public_pane_number": 4,
+      "public_tab_numbers": [
+        1
+      ],
+      "next_public_tab_number": 2,
+      "tabs": [
+        {
+          "custom_name": null,
+          "layout": {
+            "Split": {
+              "direction": "Horizontal",
+              "ratio": 0.7,
+              "first": {
+                "Pane": 6
+              },
+              "second": {
+                "Split": {
+                  "direction": "Vertical",
+                  "ratio": 0.73,
+                  "first": {
+                    "Pane": 7
+                  },
+                  "second": {
+                    "Pane": 8
+                  }
+                }
+              }
+            }
+          },
+          "panes": {
+            "6": {
+              "cwd": "/home/nimirus/Git/reji"
+            },
+            "8": {
+              "cwd": "/home/nimirus/Git/reji"
+            },
+            "7": {
+              "cwd": "/home/nimirus/Git/reji/packaging"
+            }
+          },
+          "zoomed": false,
+          "focused": 6,
+          "root_pane": 6
+        }
+      ],
+      "active_tab": 0
+    },
+    {
+      "id": "w4",
+      "custom_name": "kotoba",
+      "identity_cwd": "/home/nimirus/Git/kotoba",
+      "public_pane_numbers": {
+        "10": 2,
+        "9": 1
+      },
+      "next_public_pane_number": 3,
+      "public_tab_numbers": [
+        1
+      ],
+      "next_public_tab_number": 2,
+      "tabs": [
+        {
+          "custom_name": null,
+          "layout": {
+            "Split": {
+              "direction": "Horizontal",
+              "ratio": 0.7,
+              "first": {
+                "Pane": 9
+              },
+              "second": {
+                "Pane": 10
+              }
+            }
+          },
+          "panes": {
+            "9": {
+              "cwd": "/home/nimirus/Git/kotoba"
+            },
+            "10": {
+              "cwd": "/home/nimirus"
+            }
+          },
+          "zoomed": false,
+          "focused": 9,
+          "root_pane": 9
+        }
+      ],
+      "active_tab": 0
+    },
+    {
+      "id": "w5",
+      "custom_name": "pgames",
+      "identity_cwd": "/mnt/hdd/BrowserDownloads",
+      "public_pane_numbers": {
+        "11": 1
+      },
+      "next_public_pane_number": 2,
+      "public_tab_numbers": [
+        1
+      ],
+      "next_public_tab_number": 2,
+      "tabs": [
+        {
+          "custom_name": null,
+          "layout": {
+            "Pane": 11
+          },
+          "panes": {
+            "11": {
+              "cwd": "/mnt/hdd/BrowserDownloads"
+            }
+          },
+          "zoomed": false,
+          "focused": 11,
+          "root_pane": 11
+        }
+      ],
+      "active_tab": 0
+    },
+    {
+      "id": "w6",
+      "custom_name": "reer",
+      "identity_cwd": "/home/nimirus/Git/reer",
+      "public_pane_numbers": {
+        "14": 3,
+        "13": 2,
+        "12": 1
+      },
+      "next_public_pane_number": 4,
+      "public_tab_numbers": [
+        1
+      ],
+      "next_public_tab_number": 2,
+      "tabs": [
+        {
+          "custom_name": null,
+          "layout": {
+            "Split": {
+              "direction": "Horizontal",
+              "ratio": 0.7,
+              "first": {
+                "Pane": 12
+              },
+              "second": {
+                "Split": {
+                  "direction": "Vertical",
+                  "ratio": 0.71,
+                  "first": {
+                    "Pane": 13
+                  },
+                  "second": {
+                    "Pane": 14
+                  }
+                }
+              }
+            }
+          },
+          "panes": {
+            "12": {
+              "cwd": "/home/nimirus/Git/reer"
+            },
+            "14": {
+              "cwd": "/home/nimirus/Music/Favorites"
+            },
+            "13": {
+              "cwd": "/home/nimirus/Git/reer/packaging"
+            }
+          },
+          "zoomed": false,
+          "focused": 12,
+          "root_pane": 12
+        }
+      ],
+      "active_tab": 0
+    },
+    {
+      "id": "w7",
+      "custom_name": "zapret-rust",
+      "identity_cwd": "/home/nimirus/Git/zapret-discord-youtube-rust",
+      "public_pane_numbers": {
+        "15": 1,
+        "16": 2
+      },
+      "next_public_pane_number": 3,
+      "public_tab_numbers": [
+        1
+      ],
+      "next_public_tab_number": 2,
+      "tabs": [
+        {
+          "custom_name": null,
+          "layout": {
+            "Split": {
+              "direction": "Horizontal",
+              "ratio": 0.7,
+              "first": {
+                "Pane": 15
+              },
+              "second": {
+                "Pane": 16
+              }
+            }
+          },
+          "panes": {
+            "15": {
+              "cwd": "/home/nimirus/Git/zapret-discord-youtube-rust"
+            },
+            "16": {
+              "cwd": "/home/nimirus"
+            }
+          },
+          "zoomed": false,
+          "focused": 15,
+          "root_pane": 15
+        }
+      ],
+      "active_tab": 0
+    },
+    {
+      "id": "w8",
+      "custom_name": "cfgr",
+      "identity_cwd": "/home/nimirus/Git/cfgr",
+      "public_pane_numbers": {
+        "25": 3,
+        "18": 2,
+        "17": 1
+      },
+      "next_public_pane_number": 4,
+      "public_tab_numbers": [
+        1,
+        2
+      ],
+      "next_public_tab_number": 3,
+      "tabs": [
+        {
+          "custom_name": "agent",
+          "layout": {
+            "Split": {
+              "direction": "Horizontal",
+              "ratio": 0.7,
+              "first": {
+                "Pane": 17
+              },
+              "second": {
+                "Pane": 18
+              }
+            }
+          },
+          "panes": {
+            "17": {
+              "cwd": "/home/nimirus/Git/cfgr",
+              "agent_session": {
+                "source": "herdr:opencode",
+                "agent": "opencode",
+                "kind": "id",
+                "value": "ses_d51e049dfffeQf6KvuXOqBeq8Y"
+              }
+            },
+            "18": {
+              "cwd": "/home/nimirus/Git/letup/configs"
+            }
+          },
+          "zoomed": false,
+          "focused": 17,
+          "root_pane": 17
+        },
+        {
+          "custom_name": "code",
+          "layout": {
+            "Pane": 25
+          },
+          "panes": {
+            "25": {
+              "cwd": "/home/nimirus/Git/cfgr"
+            }
+          },
+          "zoomed": false,
+          "focused": 25,
+          "root_pane": 25
+        }
+      ],
+      "active_tab": 0
+    },
+    {
+      "id": "w9",
+      "custom_name": "uni-works",
+      "identity_cwd": "/home/nimirus/Git/uni-works",
+      "public_pane_numbers": {
+        "19": 1
+      },
+      "next_public_pane_number": 3,
+      "public_tab_numbers": [
+        1
+      ],
+      "next_public_tab_number": 2,
+      "tabs": [
+        {
+          "custom_name": null,
+          "layout": {
+            "Pane": 19
+          },
+          "panes": {
+            "19": {
+              "cwd": "/home/nimirus/Git/uni-works"
+            }
+          },
+          "zoomed": false,
+          "focused": 19,
+          "root_pane": 19
+        }
+      ],
+      "active_tab": 0
+    },
+    {
+      "id": "wB",
+      "custom_name": null,
+      "identity_cwd": "/home/nimirus/Git/thirdparty/the-cells-game",
+      "public_pane_numbers": {
+        "28": 2,
+        "31": 5,
+        "29": 3,
+        "27": 1,
+        "30": 4
+      },
+      "next_public_pane_number": 6,
+      "public_tab_numbers": [
+        1,
+        2
+      ],
+      "next_public_tab_number": 3,
+      "tabs": [
+        {
+          "custom_name": null,
+          "layout": {
+            "Split": {
+              "direction": "Horizontal",
+              "ratio": 0.7,
+              "first": {
+                "Pane": 27
+              },
+              "second": {
+                "Pane": 28
+              }
+            }
+          },
+          "panes": {
+            "27": {
+              "cwd": "/home/nimirus/Git/thirdparty/the-cells-game",
+              "agent_session": {
+                "source": "herdr:opencode",
+                "agent": "opencode",
+                "kind": "id",
+                "value": "ses_d4e8d059fffetF7bw2LihVPK2O"
+              }
+            },
+            "28": {
+              "cwd": "/home/nimirus/Git/thirdparty/the-cells-game"
+            }
+          },
+          "zoomed": false,
+          "focused": 27,
+          "root_pane": 27
+        },
+        {
+          "custom_name": null,
+          "layout": {
+            "Split": {
+              "direction": "Horizontal",
+              "ratio": 0.7,
+              "first": {
+                "Split": {
+                  "direction": "Vertical",
+                  "ratio": 0.7,
+                  "first": {
+                    "Pane": 29
+                  },
+                  "second": {
+                    "Pane": 31
+                  }
+                }
+              },
+              "second": {
+                "Pane": 30
+              }
+            }
+          },
+          "panes": {
+            "31": {
+              "cwd": "/home/nimirus/Git/thirdparty/the-cells-game/web"
+            },
+            "29": {
+              "cwd": "/home/nimirus/Git/thirdparty/the-cells-game"
+            },
+            "30": {
+              "cwd": "/home/nimirus/Git/thirdparty/the-cells-game"
+            }
+          },
+          "zoomed": false,
+          "focused": 29,
+          "root_pane": 29
+        }
+      ],
+      "active_tab": 0
+    },
+    {
+      "id": "wC",
+      "custom_name": null,
+      "identity_cwd": "/home/nimirus/Git/rifm",
+      "public_pane_numbers": {
+        "33": 1
+      },
+      "next_public_pane_number": 2,
+      "public_tab_numbers": [
+        1
+      ],
+      "next_public_tab_number": 2,
+      "tabs": [
+        {
+          "custom_name": null,
+          "layout": {
+            "Pane": 33
+          },
+          "panes": {
+            "33": {
+              "cwd": "/home/nimirus/Git/rifm"
+            }
+          },
+          "zoomed": false,
+          "focused": 33,
+          "root_pane": 33
+        }
+      ],
+      "active_tab": 0
+    },
+    {
+      "id": "wD",
+      "custom_name": null,
+      "identity_cwd": "/home/nimirus/Git/vltr/packaging",
+      "public_pane_numbers": {
+        "35": 2,
+        "34": 1
+      },
+      "next_public_pane_number": 3,
+      "public_tab_numbers": [
+        1,
+        2
+      ],
+      "next_public_tab_number": 3,
+      "tabs": [
+        {
+          "custom_name": null,
+          "layout": {
+            "Pane": 34
+          },
+          "panes": {
+            "34": {
+              "cwd": "/home/nimirus/Git/vltr/packaging"
+            }
+          },
+          "zoomed": false,
+          "focused": 34,
+          "root_pane": 34
+        },
+        {
+          "custom_name": null,
+          "layout": {
+            "Pane": 35
+          },
+          "panes": {
+            "35": {
+              "cwd": "/home/nimirus/Git/vltr/packaging"
+            }
+          },
+          "zoomed": false,
+          "focused": 35,
+          "root_pane": 35
+        }
+      ],
+      "active_tab": 0
+    }
+  ],
+  "active": 10,
+  "selected": 10,
+  "sidebar_width": null,
+  "sidebar_section_split": null,
+  "collapsed_space_keys": []
+}

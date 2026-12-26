@@ -54,6 +54,35 @@ if status is-interactive
     set -gx GPG_TTY (tty)
 end
 
+# Помощники для локальных ключей из vault (сами ключи в репозитории не хранятся)
+function ssh-pubkey
+    set -l key $HOME/.ssh/id_ed25519.pub
+    if not test -f $key
+        echo "SSH-ключ не найден: $key" >&2
+        return 1
+    end
+    if command -q wl-copy
+        wl-copy < $key
+    else if command -q xclip
+        xclip -selection clipboard < $key
+    else
+        cat $key
+        return 0
+    end
+    echo "Публичный SSH-ключ скопирован в буфер обмена"
+end
+
+function git-refresh-signing-key
+    set -l key (gpg --list-secret-keys --keyid-format=LONG 2>/dev/null | awk '/^sec/{split($0,a,"/"); split(a[2],b," "); print b[1]; exit}')
+    if test -z "$key"
+        echo "GPG secret key не найден (vault смонтирован и разблокирован?)" >&2
+        return 1
+    end
+    git config --file $HOME/.gitconfig.local user.signingkey "$key"
+    echo "Git signing key обновлён: $key"
+end
+
+
 
 # =============================================================================
 # 3. ОСНОВНЫЕ ПЕРЕМЕННЫЕ ОКРУЖЕНИЯ
@@ -114,6 +143,9 @@ set -gx PATH "/home/nimirus/.local/bin" $PATH
 # zoxide: команда `z` для быстрых переходов по истории директорий
 if command -q zoxide
     zoxide init fish | source
+end
+if command -q cfgr
+    cfgr completions fish | source
 end
 
 # Аббревиатуры для быстрых Rust-замен (раскрываются только в позиции команды)

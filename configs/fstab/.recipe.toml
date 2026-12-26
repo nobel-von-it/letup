@@ -1,0 +1,8 @@
+# Декларативное добавление/обновление записей в /etc/fstab.
+# Сами записи лежат в fstab.entries; posthook идемпотентно вмерживает их в /etc/fstab.
+[links]
+"fstab.entries" = "$XDG_CONFIG_HOME/fstab/fstab.entries"
+
+[[posthook]]
+action = "shell"
+cmd = "sudo ./apply-fstab.sh fstab.entries"

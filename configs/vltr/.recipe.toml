@@ -2,4 +2,4 @@
 packages = [
     { name = "vltr", cargo = "https://github.com/nobel-von-it/vltr"}
 ]
-recipes = ["rust"]
+recipes = ["cargo"]

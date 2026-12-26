@@ -1,0 +1,5 @@
+[kwin]
+Overview=Meta,Meta+W,Toggle Overview
+
+[plasmashell]
+activate application launcher=none,none,Activate Application Launcher
