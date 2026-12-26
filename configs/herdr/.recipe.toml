@@ -2,3 +2,12 @@
 packages = [
   { name = "herdr", cargo = "https://github.com/herdrdev/herdr" },
 ]
+
+# herdr хранит сессии в ~/.config/herdr, поэтому линкуем только config.toml,
+# а сам каталог оставляем обычной директорией.
+[[prehook]]
+action = "ensure_dir"
+path = "$XDG_CONFIG_HOME/herdr"
+
+[links]
+"config.toml" = "$XDG_CONFIG_HOME/herdr/config.toml"
