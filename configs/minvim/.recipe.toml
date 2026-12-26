@@ -1,0 +1,4 @@
+target = "nvim"
+
+[deps]
+packages = ["neovim", "git", "fzf", "ripgrep", "unzip", "nodejs", "npm"]
