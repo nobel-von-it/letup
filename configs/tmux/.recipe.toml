@@ -1,3 +1,27 @@
-[hooks]
-pre_link = [ "git clone --depth=1 https://github.com/tmux-plugins/tpm $DEST/tmux/plugins/tpm"]
-post_link = [ "$DEST/tmux/plugins/tpm/bin/install_plugins"]
+[deps]
+packages = ["tmux"]
+
+[[posthook]]
+action = "git_clone"
+repo = "https://github.com/tmux-plugins/tpm"
+dst = "$XDG_CONFIG_HOME/tmux/plugins/tpm"
+
+[[posthook]]
+action = "git_clone"
+repo = "https://github.com/tmux-plugins/tmux-sensible"
+dst = "$XDG_CONFIG_HOME/tmux/plugins/tmux-sensible"
+
+[[posthook]]
+action = "git_clone"
+repo = "https://github.com/tmux-plugins/tmux-resurrect"
+dst = "$XDG_CONFIG_HOME/tmux/plugins/tmux-resurrect"
+
+[[posthook]]
+action = "git_clone"
+repo = "https://github.com/tmux-plugins/tmux-yank"
+dst = "$XDG_CONFIG_HOME/tmux/plugins/tmux-yank"
+
+[[posthook]]
+action = "git_clone"
+repo = "https://github.com/christoomey/vim-tmux-navigator"
+dst = "$XDG_CONFIG_HOME/tmux/plugins/vim-tmux-navigator"

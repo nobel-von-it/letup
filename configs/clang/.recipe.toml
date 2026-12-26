@@ -1,2 +1,5 @@
-[mappings]
+[links]
 ".clang-format" = "$HOME/.clang-format"
+
+[deps]
+packages = ["clang"]
