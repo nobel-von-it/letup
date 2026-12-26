@@ -1,0 +1,10 @@
+# Рабочий профиль: dev-инструменты и приложения поверх desktop.
+extends = ["desktop"]
+
+recipes = [
+  "opencode",
+  "zed",
+  "clang",
+  "cargo",
+  "obsidian",
+]

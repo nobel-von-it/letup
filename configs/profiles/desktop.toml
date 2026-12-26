@@ -1,0 +1,30 @@
+# Графическое окружение Niri + Noctalia поверх терминальной базы.
+extends = ["terminal"]
+
+recipes = [
+  "niri",
+  "noctalia",
+  "luciole",
+  "fuzzel",
+  "xdg-desktop-portal",
+  "gtk-3.0",
+  "gtk-4.0",
+  "mimeapps",
+]
+
+packages = [
+  # Wayland/desktop helpers, которые нужны niri-конфигу и скриптам
+  "awww",
+  "xwayland-satellite",
+  "polkit-gnome",
+  "xdg-terminal-exec",
+  "wl-clipboard",
+  "grim",
+  "slurp",
+  "playerctl",
+  "gnome-keyring",
+  "gvfs-smb",
+  "ffmpegthumbnailer",
+  "brightnessctl",
+  "swayidle",
+]

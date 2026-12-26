@@ -1,0 +1,4 @@
+[deps]
+packages = [
+  { name = "herdr", cargo = "https://github.com/herdrdev/herdr" },
+]

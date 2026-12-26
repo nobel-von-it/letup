@@ -1,0 +1,5 @@
+# Микро-профиль Rust-тулчейна.
+# Подключай через extends = ["rust"] в профилях с cargo-пакетами.
+packages = [
+  { name = "rustup", setup = ["rustup default stable", "rustup component add clippy rust-analyzer"] },
+]
