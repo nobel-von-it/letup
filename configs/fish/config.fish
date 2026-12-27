@@ -160,4 +160,11 @@ if status is-interactive
     abbr -a la 'eza -la'
     abbr -a lt 'eza --tree'
     abbr -a du dust
+
+    # Jujutsu для повседневных команд вместо git (git-бинарник оставляем для конфигов/плагинов)
+    abbr -a gs 'jj status'
+    abbr -a gd 'jj diff'
+    abbr -a gl 'jj log'
+    abbr -a gc 'jj commit'
+    abbr -a gp 'jj git push'
 end
